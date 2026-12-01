@@ -2,7 +2,7 @@
    2026-12-01: 브라우저/서비스 워커 캐시 전면 무효화(v3).
    activate 단계에서 이전 버전 캐시를 모두 삭제하고, 문서는 캐시를 쓰지 않고
    항상 네트워크에서 새로 받는다. */
-const VERSION = "202612011237";
+const VERSION = "202612011239";
 const C = "ulla-office-v3-" + VERSION;
 const ASSETS = [
   "./",
