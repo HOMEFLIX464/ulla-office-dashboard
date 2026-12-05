@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0e1a2e">
+<meta name="description" content="SECRET NURSES 숏폼 멀티 유니버스 제작 마스터 북 v1.6">
+<meta property="og:title" content="SECRET NURSES 마스터 북">
+<meta property="og:description" content="작가 · 의장 · AI가 같이 보는 제작 마스터 북 v1.6">
+<title>SECRET NURSES 마스터 북</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e1a2e'/%3E%3Ctext x='50' y='68' font-size='52' font-family='sans-serif' font-weight='bold' fill='%234fd8c6' text-anchor='middle'%3ESN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Hahmlet:wght@400;600&display=swap">
+<style>
+  :root {
+    --bg: #f1eee5;
+    --surface: #fffdf7;
+    --surface2: #e8e4d6;
+    --ink: #182130;
+    --muted: #5b6475;
+    --line: #dcd5c4;
+    --navy: #0e1a2e;
+    --accent: #c93f34;
+    --accent-soft: rgba(201, 63, 52, 0.10);
+    --teal: #0d6b62;
+    --teal-soft: rgba(13, 107, 98, 0.10);
+    --amber: #8f6410;
+    --amber-soft: rgba(143, 100, 16, 0.12);
+    --r: 14px;
+    --shadow: 0 1px 2px rgba(24, 33, 48, 0.05), 0 6px 18px rgba(24, 33, 48, 0.04);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0b1018;
+      --surface: #121a26;
+      --surface2: #1a2333;
+      --ink: #eef2f7;
+      --muted: #98a5b8;
+      --line: #26303f;
+      --navy: #050a12;
+      --accent: #ff7164;
+      --accent-soft: rgba(255, 113, 100, 0.13);
+      --teal: #4fd8c6;
+      --teal-soft: rgba(79, 216, 198, 0.13);
+      --amber: #e2b355;
+      --amber-soft: rgba(226, 179, 85, 0.15);
+      --shadow: 0 1px 2px rgba(0,0,0,0.35), 0 8px 22px rgba(0,0,0,0.25);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-size: 15px; line-height: 1.58;
+    overflow-x: hidden;
+  }
+  .wrap {
+    max-width: 1040px; margin: 0 auto; min-width: 0;
+    padding: 14px 13px calc(40px + env(safe-area-inset-bottom));
+  }
+  .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+  code {
+    font-family: "JetBrains Mono", ui-monospace, monospace; font-size: .9em;
+    background: var(--surface2); padding: 1px 4px; border-radius: 4px;
+    white-space: nowrap;
+  }
+
+  /* ---------- cover ---------- */
+  .cover {
+    position: relative; background: var(--navy); color: #f4f6fa;
+    border-radius: 16px; padding: 16px 18px 20px; margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .sprocket {
+    position: absolute; left: 0; right: 0; top: 0; height: 10px;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,0.16) 0 8px, transparent 8px 18px);
+    opacity: .55;
+  }
+  .cov-top {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 10.5px; letter-spacing: .10em; color: #9fb0c8; margin: 8px 0 12px;
+  }
+  .rec {
+    display: inline-flex; align-items: center; gap: 5px;
+    color: #ff8f85; font-weight: 700;
+  }
+  .rec::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #ff5a4d; box-shadow: 0 0 0 3px rgba(255,90,77,.18);
+    animation: blink 2.4s infinite;
+  }
+  @keyframes blink { 0%,45%{opacity:1} 55%,100%{opacity:.35} }
+  .cov-date { margin-left: auto; }
+  .cover h1 {
+    margin: 0 0 12px; font-family: "Black Han Sans", Pretendard, sans-serif;
+    font-size: 27px; line-height: 1.12; letter-spacing: .01em; font-weight: 400;
+  }
+  .h1-small {
+    display: block; font-family: Pretendard, sans-serif; font-size: 11px;
+    font-weight: 800; letter-spacing: .16em; color: #7ea2c9; margin-bottom: 6px;
+  }
+  .h1-sub {
+    display: block; font-family: Pretendard, sans-serif; font-size: 12.5px;
+    font-weight: 500; color: #a9bad0; margin-top: 8px; letter-spacing: 0;
+  }
+  .cover blockquote {
+    margin: 0 0 6px; font-family: Hahmlet, Georgia, serif; font-size: 14.5px;
+    line-height: 1.62; color: #e8eef7; border-left: 2px solid #4fd8c6; padding-left: 11px;
+  }
+  .cover .brand {
+    margin: 0 0 14px 13px; font-size: 12px; color: #8fd9cd; font-weight: 600;
+  }
+  .cov-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cov-chips span {
+    font-size: 10.5px; font-weight: 700; letter-spacing: .02em;
+    color: #c9d6e6; background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.10);
+    padding: 4px 9px; border-radius: 999px;
+  }
+
+  /* ---------- tabs ---------- */
+  .tabs-wrap {
+    position: sticky; top: 0; z-index: 30;
+    background: linear-gradient(var(--bg) 78%, rgba(0,0,0,0));
+    padding: 6px 0 9px; margin-bottom: 2px;
+  }
+  .tabs {
+    display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+    min-width: 0; padding-bottom: 2px;
+  }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tab-btn {
+    flex: 0 0 auto; border: 1px solid var(--line); background: var(--surface);
+    color: var(--muted); padding: 9px 13px; border-radius: 11px;
+    font-size: 12.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+    display: inline-flex; align-items: center; gap: 6px; transition: background .15s, color .15s, border-color .15s;
+  }
+  .tab-btn .n { font-family: "JetBrains Mono", monospace; font-size: 10.5px; opacity: .8; }
+  .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  @media (prefers-color-scheme: dark) { .tab-btn.active { background: var(--teal); color: #04110f; border-color: var(--teal); } }
+
+  .panel { display: none; }
+  .panel.active { display: block; animation: fade .18s ease; }
+  @keyframes fade { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+
+  /* ---------- typography blocks ---------- */
+  h2.sec {
+    font-size: 15.5px; font-weight: 800; margin: 22px 0 8px;
+    display: flex; align-items: baseline; gap: 8px; letter-spacing: -0.01em;
+  }
+  h2.sec .tc {
+    font-family: "JetBrains Mono", monospace; font-size: 10.5px; font-weight: 700;
+    color: var(--accent); letter-spacing: .04em; flex: 0 0 auto;
+  }
+  h2.sec:first-child { margin-top: 8px; }
+  p.sub { margin: -4px 0 10px; font-size: 12.5px; color: var(--muted); }
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--r); padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .card.tight { padding: 12px 13px; }
+  .grid > .card { margin-bottom: 0; }
+  .grid { display: grid; gap: 10px; grid-template-columns: 1fr; min-width: 0; }
+  .g2 { grid-template-columns: 1fr; }
+  .g4 { grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 620px) {
+    .g2 { grid-template-columns: 1fr 1fr; }
+    .g4 { grid-template-columns: repeat(2, 1fr); }
+    .cover h1 { font-size: 35px; }
+  }
+  @media (min-width: 900px) {
+    .g4 { grid-template-columns: repeat(4, 1fr); }
+  }
+
+  /* ---------- kpi ---------- */
+  .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 13px; }
+  .kpi .lab { font-size: 11px; font-weight: 800; color: var(--muted); letter-spacing: .02em; }
+  .kpi .val {
+    font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700;
+    line-height: 1.2; margin: 5px 0 3px; letter-spacing: -0.02em;
+  }
+  .kpi .val small { font-size: 12px; font-weight: 600; margin-left: 2px; }
+  .kpi .note { font-size: 11.5px; color: var(--muted); line-height: 1.45; }
+  .kpi.k1 .val { color: var(--accent); }
+  .kpi.k2 .val { color: var(--teal); }
+  .kpi.k3 .val { color: var(--amber); }
+  .kpi.k4 .val { color: var(--ink); }
+
+  /* ---------- flow diagram ---------- */
+  .flow { padding: 4px 0 2px; }
+  .fq {
+    font-size: 11.5px; font-weight: 700; color: var(--muted); text-align: center;
+    border: 1px dashed var(--line); border-radius: 9px; padding: 7px 9px; margin-bottom: 2px;
+  }
+  .fq b { color: var(--ink); }
+  .fnode {
+    display: flex; align-items: center; gap: 10px;
+    border: 1px solid var(--line); background: var(--surface); border-radius: 11px;
+    padding: 10px 11px;
+  }
+  .fnode .fnum {
+    flex: 0 0 24px; width: 24px; height: 24px; border-radius: 50%;
+    background: var(--teal); color: #fff; font-family: "JetBrains Mono", monospace;
+    font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+  }
+  @media (prefers-color-scheme: dark) { .fnode .fnum { color: #04110f; } }
+  .fnode b { display: block; font-size: 13px; }
+  .fnode small { display: block; font-size: 11px; color: var(--muted); line-height: 1.4; }
+  .fnode .fg { margin-left: auto; flex: 0 0 auto; font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700; color: var(--accent); }
+  .fconn {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    height: 26px; position: relative; color: var(--muted);
+  }
+  .fconn::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px;
+    background: repeating-linear-gradient(180deg, var(--line) 0 4px, transparent 4px 8px);
+  }
+  .fconn span {
+    position: relative; z-index: 1; background: var(--surface); padding: 0 6px;
+    font-size: 10px; font-weight: 700; letter-spacing: .02em;
+  }
+
+  /* ---------- goal row ---------- */
+  .goalrow { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .goalrow .g {
+    flex: 1 1 46%; border: 1px solid var(--line); border-radius: 9px; padding: 8px 10px;
+    background: var(--surface); min-width: 0;
+  }
+  .goalrow .g span { display: block; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+  .goalrow .g b { font-family: "JetBrains Mono", monospace; font-size: 16px; font-weight: 700; }
+  @media (min-width: 620px) { .goalrow .g { flex: 1 1 22%; } }
+
+  /* ---------- tables ---------- */
+  .tw { overflow-x: auto; min-width: 0; -webkit-overflow-scrolling: touch; }
+  table.t {
+    width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.5;
+  }
+  table.t th, table.t td { text-align: left; padding: 9px 9px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.t thead th {
+    font-size: 11px; font-weight: 800; color: var(--muted);
+    background: var(--surface2); border-bottom: 1px solid var(--line); white-space: nowrap;
+  }
+  table.t tbody tr:last-child td { border-bottom: none; }
+  table.t td.num, table.t th.num { text-align: right; font-family: "JetBrains Mono", monospace; white-space: nowrap; }
+  table.t strong { font-weight: 800; }
+  .tw.need table.t { min-width: 560px; }
+  .scroll-hint { font-size: 10.5px; color: var(--muted); margin: 6px 0 0; }
+
+  /* stacked tables on phones */
+  @media (max-width: 619px) {
+    table.stack { font-size: 13px; }
+    table.stack thead { display: none; }
+    table.stack tbody tr {
+      display: block; border: 1px solid var(--line); border-radius: 10px;
+      margin-bottom: 8px; padding: 4px 2px; background: var(--surface);
+    }
+    table.stack tbody tr:last-child { margin-bottom: 0; }
+    .card > .tw { padding: 9px 8px; }
+    .card > .tw > table.stack { padding: 0; }
+    .scroll-hint.hide-sm { display: none; }
+    table.stack td { display: grid; grid-template-columns: 84px 1fr; gap: 8px; border: none; padding: 6px 10px; }
+    table.stack td::before {
+      content: attr(data-l); font-size: 10.5px; font-weight: 800; color: var(--muted);
+      letter-spacing: .02em; padding-top: 2px; line-height: 1.35;
+    }
+    table.stack td.num { text-align: left; }
+  }
+
+  /* ---------- tags & callouts ---------- */
+  .tag {
+    display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: .02em;
+    padding: 3px 7px; border-radius: 6px; margin-right: 4px; white-space: nowrap;
+  }
+  .tg-a { background: var(--accent-soft); color: var(--accent); }
+  .tg-t { background: var(--teal-soft); color: var(--teal); }
+  .tg-m { background: var(--amber-soft); color: var(--amber); }
+  .tg-n { background: var(--surface2); color: var(--muted); }
+  .callout {
+    border-left: 3px solid var(--accent); background: var(--accent-soft);
+    padding: 11px 13px; border-radius: 0 10px 10px 0; font-size: 13px; margin: 10px 0;
+  }
+  .callout.t { border-left-color: var(--teal); background: var(--teal-soft); }
+  .callout.m { border-left-color: var(--amber); background: var(--amber-soft); }
+  .callout b { font-weight: 800; }
+  .callout p { margin: 0 0 6px; }
+  .callout p:last-child { margin-bottom: 0; }
+
+  ul.list, ol.list { margin: 6px 0 0; padding-left: 18px; font-size: 13.5px; }
+  ul.list li, ol.list li { margin-bottom: 6px; }
+  ul.list li:last-child, ol.list li:last-child { margin-bottom: 0; }
+  .plain { margin: 0; font-size: 13px; }
+
+  /* ---------- funnel ---------- */
+  .seg { display: flex; gap: 5px; margin: 2px 0 12px; flex-wrap: wrap; }
+  .seg button {
+    border: 1px solid var(--line); background: var(--surface); color: var(--muted);
+    font-family: inherit; font-size: 12px; font-weight: 800; padding: 7px 11px;
+    border-radius: 9px; cursor: pointer;
+  }
+  .seg button.on { background: var(--teal); color: #fff; border-color: var(--teal); }
+  @media (prefers-color-scheme: dark) { .seg button.on { color: #04110f; } }
+  .funnel { margin: 0; }
+  .frow { padding: 8px 0; border-bottom: 1px dashed var(--line); }
+  .frow:last-child { border-bottom: none; }
+  .frow-head { display: flex; align-items: baseline; gap: 6px; margin-bottom: 5px; }
+  .fstep {
+    font-family: "JetBrains Mono", monospace; font-size: 10px; font-weight: 700;
+    color: var(--muted); border: 1px solid var(--line); border-radius: 4px;
+    padding: 1px 4px; flex: 0 0 auto;
+  }
+  .fname { font-size: 12.5px; font-weight: 800; }
+  .fval { margin-left: auto; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; }
+  .fbar { height: 6px; border-radius: 3px; background: var(--surface2); overflow: hidden; }
+  .fbar i { display: block; height: 100%; border-radius: 3px; background: var(--teal); transition: width .3s ease; }
+  .fmeta { font-size: 10.5px; color: var(--muted); margin-top: 4px; }
+
+  /* ---------- steps ---------- */
+  .steps { display: grid; gap: 7px; grid-template-columns: repeat(2, 1fr); margin-bottom: 10px; }
+  @media (min-width: 720px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+  .step {
+    text-align: left; font-family: inherit; color: var(--ink); cursor: pointer;
+    border: 1.5px solid var(--line); background: var(--surface); border-radius: 12px;
+    padding: 10px 11px; transition: border-color .15s, background .15s;
+  }
+  .step .sn { font-family: "JetBrains Mono", monospace; font-size: 10px; color: var(--accent); font-weight: 700; letter-spacing: .05em; }
+  .step .st { font-size: 13px; font-weight: 800; line-height: 1.3; margin: 3px 0 2px; }
+  .step .sc { font-size: 10.5px; color: var(--muted); line-height: 1.35; }
+  .step.on { border-color: var(--teal); background: var(--teal-soft); }
+  .detail { border-left: 3px solid var(--teal); }
+  .drow { display: grid; grid-template-columns: 56px 1fr; gap: 8px; font-size: 13px; padding: 5px 0; }
+  .drow:first-child { padding-top: 0; }
+  .drow b { font-size: 10.5px; letter-spacing: .04em; color: var(--teal); padding-top: 3px; }
+  @media (prefers-color-scheme: dark) { .drow b { color: var(--teal); } }
+
+  /* ---------- ruler ---------- */
+  .ruler { display: flex; gap: 3px; margin: 2px 0 8px; }
+  .ruler i { display: block; height: 7px; border-radius: 4px; }
+  .rr1 { background: var(--accent); }
+  .rr2 { background: var(--teal); }
+  .rr3 { background: var(--amber); }
+  .rr4 { background: var(--ink); opacity: .55; }
+
+  /* ---------- time band ---------- */
+  .band { display: grid; grid-template-columns: 74px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .band:last-child { border-bottom: none; }
+  .band .bt { font-family: "JetBrains Mono", monospace; font-size: 11.5px; font-weight: 700; color: var(--accent); padding-top: 2px; }
+  .band .bb { font-size: 13px; }
+  .band .bb small { display: block; color: var(--muted); font-size: 11.5px; margin-top: 3px; }
+
+  /* ---------- bars (benchmark) ---------- */
+  .brow { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; font-size: 12px; margin-bottom: 7px; }
+  .brow .bl { min-width: 0; }
+  .brow .bnum { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 12px; white-space: nowrap; }
+  .btrack { grid-column: 1 / -1; height: 7px; background: var(--surface2); border-radius: 4px; overflow: hidden; display: flex; }
+  .btrack i { display: block; height: 100%; }
+  .i-ok { background: var(--teal); }
+  .i-part { background: var(--amber); }
+  .i-no { background: var(--accent); }
+
+  /* ---------- accordions ---------- */
+  details.acc {
+    background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+    margin-bottom: 8px; overflow: hidden;
+  }
+  details.acc > summary {
+    list-style: none; cursor: pointer; padding: 12px 13px;
+    display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 13.5px;
+  }
+  details.acc > summary::-webkit-details-marker { display: none; }
+  details.acc > summary::after {
+    content: "+"; margin-left: auto; font-family: "JetBrains Mono", monospace;
+    color: var(--muted); font-size: 15px; font-weight: 700;
+  }
+  details.acc[open] > summary::after { content: "–"; }
+  details.acc[open] > summary { border-bottom: 1px solid var(--line); background: var(--surface2); }
+  .acc-body { padding: 12px 13px; font-size: 12.5px; }
+  .acc-body .who { font-size: 11.5px; color: var(--muted); font-weight: 700; margin-bottom: 6px; }
+  .dl { display: grid; grid-template-columns: 62px 1fr; gap: 6px 9px; font-size: 12.5px; }
+  .dl dt { font-size: 10.5px; font-weight: 800; color: var(--muted); padding-top: 3px; letter-spacing: .02em; }
+  .dl dd { margin: 0; }
+  .quote { font-family: Hahmlet, Georgia, serif; }
+
+  /* ---------- checklist ---------- */
+  .chk {
+    display: flex; align-items: flex-start; gap: 10px; padding: 10px 12px;
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    margin-bottom: 7px; cursor: pointer; transition: background .12s;
+  }
+  .chk .box {
+    width: 19px; height: 19px; border-radius: 5px; border: 2px solid var(--teal);
+    flex: 0 0 19px; margin-top: 1px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 800; color: #fff; line-height: 1;
+  }
+  .chk.on { background: var(--teal-soft); }
+  .chk.on .box { background: var(--teal); }
+  .chk.on .ct { color: var(--muted); }
+  .ct { font-size: 13px; }
+  .ct .due { display: block; font-size: 10.5px; color: var(--muted); margin-top: 3px; font-weight: 700; }
+  .chk-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 4px 0 8px; }
+  .chk-head .cnt { font-family: "JetBrains Mono", monospace; font-size: 12px; font-weight: 700; color: var(--teal); }
+  .reset {
+    border: 1px solid var(--line); background: transparent; color: var(--muted);
+    font-family: inherit; font-size: 11px; font-weight: 700; padding: 5px 9px;
+    border-radius: 7px; cursor: pointer;
+  }
+
+  /* ---------- scorer ---------- */
+  .score-row { display: grid; grid-template-columns: 1fr 46px; gap: 10px; align-items: center; padding: 7px 0; border-bottom: 1px dashed var(--line); }
+  .score-row:last-of-type { border-bottom: none; }
+  .score-row .sl { font-size: 12.5px; }
+  .score-row .sl small { color: var(--muted); font-size: 10.5px; display: block; }
+  .score-row .sv { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; text-align: right; }
+  input[type="range"] { grid-column: 1 / -1; width: 100%; accent-color: #0d6b62; margin: 2px 0 0; }
+  .score-total {
+    display: flex; align-items: baseline; gap: 8px; margin-top: 10px; padding-top: 10px;
+    border-top: 2px solid var(--ink);
+  }
+  .score-total .v { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; }
+  .score-total .v small { font-size: 13px; color: var(--muted); }
+  .verdict { margin-left: auto; font-size: 12px; font-weight: 800; padding: 5px 10px; border-radius: 8px; }
+
+  .foot {
+    margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 11px; color: var(--muted); line-height: 1.6;
+  }
+  a { color: var(--teal); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <div class="sprocket" aria-hidden="true"></div>
+    <div class="cov-top">
+      <span class="rec">REC</span>
+      <span class="mono">SN · MASTER BOOK v1.6</span>
+      <span class="mono cov-date">2026-12-05</span>
+    </div>
+    <h1>
+      <span class="h1-small">숏폼 멀티 유니버스</span>
+      SECRET NURSES
+      <span class="h1-sub">작가 · 의장 · AI가 같이 보는 제작 마스터 북</span>
+    </h1>
+    <blockquote>“제품은 공장에서, 브랜드는 사용자의 마음에서 자란다.”</blockquote>
+    <p class="brand">매일의 작은 루틴으로 삶에 희망을 전하는 브랜드</p>
+    <div class="cov-chips">
+      <span>75초 × 60편</span>
+      <span>3타깃 · 9인</span>
+      <span>파일럿 3편</span>
+      <span>12/6–12/31</span>
+      <span>목표·목표수익 포함</span>
+    </div>
+  </header>
+
+  <div class="tabs-wrap">
+    <div class="tabs" role="tablist" id="tabs">
+      <button class="tab-btn active" data-tab="p1" type="button"><span class="n">01</span>목표·수익·철학</button>
+      <button class="tab-btn" data-tab="p2" type="button"><span class="n">02</span>개발 순서·12월</button>
+      <button class="tab-btn" data-tab="p3" type="button"><span class="n">03</span>R&amp;R·프로세스</button>
+      <button class="tab-btn" data-tab="p4" type="button"><span class="n">04</span>학습·벤치마킹</button>
+      <button class="tab-btn" data-tab="p5" type="button"><span class="n">05</span>기획·대본·체크</button>
+    </div>
+  </div>
+
+  <!-- ============ TAB 1 ============ -->
+  <section class="panel active" id="p1">
+
+    <h2 class="sec"><span class="tc">WHY</span>이 페이지가 서 있는 한 문장</h2>
+    <div class="card">
+      <p class="quote" style="margin:0 0 10px;font-size:15px;line-height:1.65;">“제품은 공장에서, 브랜드는 사용자의 마음에서 자란다.”</p>
+      <p class="plain">회사가 만드는 것은 제품입니다. 서비스와 플랫폼은 회사가 만들고 품질은 우리가 책임집니다. 하지만 그 서비스가 <b>선택받는 브랜드</b>는 회사 밖에서, 세 사람의 마음에서 자랍니다.</p>
+      <ul class="list">
+        <li><b>간호사</b>가 “저 회사는 내 판단에 값을 쳐준다”고 느끼는 순간</li>
+        <li><b>의사</b>가 “퇴원한 내 환자를 이 사람들에게 맡길 수 있다”고 판단하는 순간</li>
+        <li><b>보호자</b>가 “우리 어머니를 맡겨도 되겠다”고 마음을 정하는 순간</li>
+      </ul>
+      <p class="plain" style="margin-top:10px">그래서 이 시리즈는 회사 홍보 영상이 아니라, <b>세 타깃의 마음속에 “내 이야기네”와 “매일의 작은 루틴으로 삶에 희망을 전하는 브랜드”를 심는 엔진</b>입니다. 3초에 공감이 서고, 75초에 희망이 남고, 60편이 끝났을 때 한 문장이 남아야 합니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">0-2</span>목표수익 대시보드</h2>
+    <p class="sub">아래 네 숫자가 이 사업의 전부입니다. 나머지는 이 넷을 향한 수단입니다.</p>
+    <div class="grid g4">
+      <div class="kpi k1">
+        <div class="lab">간호사 1인 · 연 구독매출</div>
+        <div class="val">6,600<small>만 원</small></div>
+        <div class="note">구독자 100명 × 월 55,000원 × 12</div>
+      </div>
+      <div class="kpi k2">
+        <div class="lab">그 1인이 회사에 남기는 이익</div>
+        <div class="val">2,902<small>만 원</small></div>
+        <div class="note">회사 몫 3,300만 − 변동비 398만</div>
+      </div>
+      <div class="kpi k3">
+        <div class="lab">월 손익분기 구독자</div>
+        <div class="val">827<small>명</small></div>
+        <div class="note">고정비 2,000만 ÷ 24,185원 · 간호사 8.3명</div>
+      </div>
+      <div class="kpi k4">
+        <div class="lab">12월 파일럿 목표</div>
+        <div class="val">30<small>명 지원</small></div>
+        <div class="note">3편 합산 · 조회 10만 기준</div>
+      </div>
+    </div>
+
+    <div class="callout m" style="margin-top:10px">
+      <p><b>숫자는 대본에 넣지 않습니다.</b> 구독료·수수료·연봉은 한 줄도 대사에 쓰지 않습니다. 대사에 쓰는 숫자는 “한 명”, “백 명” 같은 <b>관계의 숫자</b>뿐입니다. 이 탭은 내부용입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">GOAL</span>목표는 도달이 아니라 세 개의 전환</h2>
+    <div class="grid g4" style="grid-template-columns:1fr">
+      <div class="card tight">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span class="tag tg-a">A · 지원</span><b style="font-size:13.5px">병원 밖으로 나오려는 1% 간호사</b></div>
+        <p class="plain"><code>k-rn.kr/phd</code> → PHD 1기 계약(취업반·창업반, 고용 주체는 간호사). <b>사람이 없으면 상품이 없습니다.</b></p>
+        <div class="mono" style="font-size:12px;color:var(--accent);margin-top:6px">Q1 목표 · 지원 200 → 2차 100 → 1기 15명 가동</div>
+      </div>
+      <div class="card tight">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span class="tag tg-t">B · 구독</span><b style="font-size:13.5px">환자 · 보호자</b></div>
+        <p class="plain">월 55,000원 원격 건강관리 구독(<code>PHD CARE</code>). <b>현금의 시작, 반복 매출.</b></p>
+        <div class="mono" style="font-size:12px;color:var(--teal);margin-top:6px">Q1 목표 · 유료 구독 240명</div>
+      </div>
+      <div class="card tight">
+        <div style="display:flex;align-items:baseline;gap:8px;margin-bottom:6px"><span class="tag tg-m">C · 제휴</span><b style="font-size:13.5px">의사 · 병원</b></div>
+        <p class="plain">소개 수수료 0원, 퇴원 후 케어 아웃소싱. <b>환자가 흘러나오는 관.</b></p>
+        <div class="mono" style="font-size:12px;color:var(--amber);margin-top:6px">Q1 목표 · 문의 12곳 → 계약 3곳</div>
+      </div>
+    </div>
+    <div class="card tight">
+      <p style="margin:0;font-size:11.5px;font-weight:800;letter-spacing:.02em;color:var(--muted)">12월 목표 — 기본 시나리오</p>
+      <div class="goalrow">
+        <div class="g"><span>PHD 지원</span><b>30명</b></div>
+        <div class="g"><span>유료 구독</span><b>25명</b></div>
+        <div class="g"><span>B2B 문의</span><b>3곳</b></div>
+        <div class="g"><span>1기 선발</span><b>5명</b></div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>조회 100만은 목표가 아닙니다.</b> 지원 200명, 구독 240명, B2B 12곳이 목표입니다. 조회는 이 셋을 만들기 위한 비용이고, 셋 중 하나도 안 움직이면 그 60편은 실패한 것입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">KPI</span>퍼널 — 조회에서 계약까지 7단</h2>
+    <p class="sub">기간을 눌러 12월·Q1·연말 목표를 바꿔 보세요.</p>
+    <div class="seg" id="fseg">
+      <button class="on" data-f="dec" type="button">12월 파일럿 (3편)</button>
+      <button data-f="q1" type="button">2026 Q1 (39편)</button>
+      <button data-f="y1" type="button">2026년 12월</button>
+    </div>
+    <div class="card">
+      <div class="funnel" id="funnel"></div>
+    </div>
+    <div class="callout t">
+      <p><b>산식.</b> 조회 100,000 × 클릭률 1.0% = 1,000 클릭 × 랜딩 도달 80% = 800 × 지원 완료 3.75% = <b>지원 30명</b></p>
+      <p>병목은 5단(클릭)입니다. 조회를 2배로 늘려도 클릭률이 0.6%면 지원은 18명입니다. 그래서 CTA를 60~75초만이 아니라 <b>55초(기준을 세우는 순간)에 한 번 더</b> 겁니다.</p>
+    </div>
+    <div class="card tight">
+      <p class="plain" style="margin:0;font-size:12.5px"><b>유입 도메인은 둘로 나뉩니다.</b> <code>k-rn.kr</code> — 간호사 지원·환자 구독 / <code>k-rn.net</code> — 의사·병원 B2B·글로벌 문의. 링크는 <code>?src=secret_nurses_epNN&amp;ch=threads</code> 형식으로 달아 <b>어느 편이 어느 전환을 만들었는지</b> 회차 단위로 셉니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">UNIT</span>단위 경제성 — 간호사 1명 × 구독자 100명</h2>
+    <div class="card">
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>항목</th><th>산식</th><th class="num">월</th><th class="num">연</th></tr></thead>
+          <tbody>
+            <tr><td>구독 매출</td><td>100명 × 55,000원</td><td class="num">5,500,000</td><td class="num">66,000,000</td></tr>
+            <tr><td>간호사 몫</td><td>매출 × 50%</td><td class="num">2,750,000</td><td class="num">33,000,000</td></tr>
+            <tr><td>회사 몫(총)</td><td>매출 × 50%</td><td class="num">2,750,000</td><td class="num">33,000,000</td></tr>
+            <tr><td>결제 수수료</td><td>매출 × 3.3% <span class="tag tg-n">가정</span></td><td class="num">−181,500</td><td class="num">−2,178,000</td></tr>
+            <tr><td>CS·플랫폼 변동비</td><td>구독자 1인 1,500원 <span class="tag tg-n">가정</span></td><td class="num">−150,000</td><td class="num">−1,800,000</td></tr>
+            <tr><td><strong>회사 기여이익</strong></td><td>2,750,000 − 331,500</td><td class="num"><strong>2,418,500</strong></td><td class="num"><strong>29,022,000</strong></td></tr>
+            <tr><td>구독자 1인당 회사 기여</td><td>27,500 − 3,315</td><td class="num"><strong>24,185</strong></td><td class="num">290,220</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <p class="plain" style="margin:0"><b>세 문장으로 읽으면.</b> ① 간호사 1명이 100명을 맡으면 연 <b>6,600만 원</b>의 구독 매출이 생깁니다. ② 그중 간호사에게 3,300만, 회사에 3,300만이 갑니다. ③ 회사가 비용을 빼고 연 <b>2,900만 원</b>을 남깁니다. 즉 <b>간호사 1명을 더 계약하는 것이 곧 연 2,900만 원의 이익을 더 만드는 일</b>입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">BEP</span>손익분기 — 간호사 8~10명</h2>
+    <div class="card">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>단계</th><th>월 고정비</th><th>손익분기 구독자</th><th>간호사 환산</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="단계">파일럿 (12월)</td>
+              <td data-l="고정비">1,200만 원</td>
+              <td data-l="구독자"><strong>496명</strong></td>
+              <td data-l="간호사">5.0명</td>
+            </tr>
+            <tr>
+              <td data-l="단계">양산 (Q1~)</td>
+              <td data-l="고정비">2,000만 원</td>
+              <td data-l="구독자"><strong>827명</strong></td>
+              <td data-l="간호사">8.3명</td>
+            </tr>
+            <tr>
+              <td data-l="단계">확장 (2026년 말)</td>
+              <td data-l="고정비">2,500만 원</td>
+              <td data-l="구독자"><strong>1,034명</strong></td>
+              <td data-l="간호사">10.3명</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint">계산식은 모두 <span class="mono">고정비 ÷ 24,185원</span> 하나입니다.</p>
+      <p class="plain" style="margin-top:10px"><b>손익분기의 정체는 간호사 8~10명입니다.</b> 1명이 100명을 맡는 구조가 서면 회사는 간호사 10명 선에서 월 비용을 다 덮습니다. 그래서 목표는 “구독자 1만 명”이 아니라 <b>“1기를 몇 명으로, 몇 달 만에 100명씩 채우는가”</b>입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">SCEN</span>목표 시나리오 — 12월 · Q1 · 연말</h2>
+    <div class="seg" id="sseg">
+      <button class="on" data-s="a" type="button">보수</button>
+      <button data-s="b" type="button">기본</button>
+      <button data-s="c" type="button">공격</button>
+    </div>
+    <div class="card" id="scenCard"></div>
+
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t">
+          <thead><tr><th>구간</th><th>보수</th><th>기본</th><th>공격</th></tr></thead>
+          <tbody>
+            <tr><td>12월 1기 선발</td><td>2명</td><td>5명</td><td>10명</td></tr>
+            <tr><td>12월 구독자</td><td>6명</td><td>25명</td><td>100명</td></tr>
+            <tr><td>Q1 말 구독자</td><td>60명</td><td>240명</td><td>750명</td></tr>
+            <tr><td>12월~Q1 누적 현금</td><td>−6,750만</td><td>−5,398만</td><td>−1,517만</td></tr>
+            <tr><td>2026년 말 구독자</td><td>300명</td><td>1,400명</td><td>4,000명</td></tr>
+            <tr><td>2026년 말 월 매출</td><td>1,650만</td><td>7,700만</td><td>2.2억</td></tr>
+            <tr><td>통장이 (+) 되는 달</td><td>2027년 이후</td><td>2026년 3분기</td><td>2026년 4월</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint" style="padding:0 13px 12px">세 시나리오를 나란히 놓고 비교한 표입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">FACT</span>확정 3줄, 가정 5줄</h2>
+    <div class="grid g2">
+      <div class="card tight">
+        <p style="margin:0 0 8px"><span class="tag tg-t">확정</span><b style="font-size:13px">홈플릭스 실제 기준</b></p>
+        <ol class="list" style="margin-top:0">
+          <li>원격 건강관리 구독 <b>환자 1인 월 55,000원</b></li>
+          <li>간호사 몫 <b>50% = 27,500원</b></li>
+          <li>병원 리크루팅·소개 수수료 <b>0원</b> (동행비는 환자 부담)</li>
+        </ol>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 8px"><span class="tag tg-m">가정</span><b style="font-size:13px">사내 미확정 — 단정 금지</b></p>
+        <ol class="list" style="margin-top:0">
+          <li>동행비 단가·범위 (목표수익에서 <b>제외</b>)</li>
+          <li>공개입찰 8:2 — 구독 50%와 <b>중복 공제인지</b></li>
+          <li>간호사 1인 = 구독자 100명의 근거</li>
+          <li>PG 3.3% + CS 1,500원 = <b>3,315원/구독자</b></li>
+          <li>고정비 1,200 / 2,000 / 2,500만 원</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">RULE</span>KPI가 미달할 때 무엇을 바꾸는가</h2>
+    <p class="sub">대본을 통째로 다시 쓰지 않습니다. 어느 단계가 막혔는지 먼저 찾고, 그 단계만 고칩니다.</p>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>막힌 지표</th><th>기준</th><th>바꾸는 것</th><th>바꾸지 않는 것</th></tr></thead>
+          <tbody>
+            <tr><td data-l="막힌 지표">3초 유지</td><td data-l="기준">&lt; 35%</td><td data-l="바꾸는 것">0~3초 대사 교체, 첫 장면을 얼굴로</td><td data-l="바꾸지 않는 것">세계관·인물</td></tr>
+            <tr><td data-l="막힌 지표">완주</td><td data-l="기준">&lt; 30%</td><td data-l="바꾸는 것">장면 수 4→3, 3~35초 늘어짐 제거</td><td data-l="바꾸지 않는 것">타깃·층</td></tr>
+            <tr><td data-l="막힌 지표">클릭</td><td data-l="기준">&lt; 0.6%</td><td data-l="바꾸는 것">55초 CTA 추가, 고정 댓글 문구 교체</td><td data-l="바꾸지 않는 것">편 자체</td></tr>
+            <tr><td data-l="막힌 지표">지원 완료</td><td data-l="기준">&lt; 2%</td><td data-l="바꾸는 것">폼 문항 수·첫 화면(영상 아님)</td><td data-l="바꾸지 않는 것">콘텐츠</td></tr>
+            <tr><td data-l="막힌 지표">계약</td><td data-l="기준">&lt; 30%</td><td data-l="바꾸는 것">간담회·심층 인터뷰 설계</td><td data-l="바꾸지 않는 것">콘텐츠</td></tr>
+            <tr><td data-l="막힌 지표">구독 문의 0</td><td data-l="기준">—</td><td data-l="바꾸는 것">보호자 편 비중 확대(EP-06)</td><td data-l="바꾸지 않는 것">축1 편</td></tr>
+            <tr><td data-l="막힌 지표">B2B 문의 0</td><td data-l="기준">—</td><td data-l="바꾸는 것">EP-04 앞당김, 의사 계정 조기 개설</td><td data-l="바꾸지 않는 것">축1 편</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">PHD</span>1기 모집 — 지금 확인된 사실</h2>
+    <div class="card">
+      <div class="dl">
+        <dt>지원</dt><dd>12-02 기준 <b>160명</b>, 2차 설문 완료 <b>76명</b> (전원 평가 대기, 선발 0명)</dd>
+        <dt>발표</dt><dd><b>12/11경</b>, 에이스 중심 유연 선발(1·5·10명 모두 가능)</dd>
+        <dt>발대식</dt><dd><b>12/24</b> 시그니엘, 40석. 나머지는 온라인 생중계 안내</dd>
+        <dt>의미</dt><dd>발대식 40석을 채우는 것이 목적이 아닙니다. <b>계약할 수 있는 사람</b>을 먼저 확정하는 것입니다</dd>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2 ============ -->
+  <section class="panel" id="p2">
+
+    <h2 class="sec"><span class="tc">0-1</span>개발 순서 — 마블식 4단계</h2>
+    <p class="sub">단계를 눌러 Why / How / 분담 / 게이트를 보세요. 네 단계의 Why는 하나입니다 — 브랜드는 이 세 사람의 마음에서 자라기 때문에, 먼저 그들의 자리에서 말하고 그다음에 넓힙니다.</p>
+    <div class="card">
+      <div class="flow">
+        <div class="fq"><b>WHY</b> — 제품은 공장에서, 브랜드는 세 사람의 마음에서 자란다<br><span style="font-weight:600">간호사 · 의사/병원 · 환자·보호자</span></div>
+        <div class="fconn"><span>“아이언맨 1편”</span></div>
+        <div class="fnode"><span class="fnum">1</span><div><b>앵커 단독 런칭</b><small>이세윤 · 계정 1개 · 파일럿 3편</small></div><span class="fg">GATE 1</span></div>
+        <div class="fconn"><span>시청자가 설 자리</span></div>
+        <div class="fnode"><span class="fnum">2</span><div><b>3대 타깃 시점 분화</b><small>9인 배치 · 축 ①②③ · 계정 2~3개</small></div><span class="fg">GATE 2</span></div>
+        <div class="fconn"><span>3초에 누가 멈추는가</span></div>
+        <div class="fnode"><span class="fnum">3</span><div><b>1인칭 전개 · 희망 무한반복</b><small>주 3편 · 리프레인 60번 · 계정별 목소리</small></div><span class="fg">GATE 3</span></div>
+        <div class="fconn"><span>같은 문장이 각인된다</span></div>
+        <div class="fnode"><span class="fnum">4</span><div><b>핵심 사건 크로스오버</b><small>VIP 응급(EP-10) · PHD 합류(EP-40) · 전 계정</small></div><span class="fg">GATE 4</span></div>
+      </div>
+    </div>
+    <div class="steps" id="steps">
+      <button class="step on" data-i="0" type="button">
+        <div class="sn">STEP 01 · 앵커</div>
+        <div class="st">앵커 단독 런칭</div>
+        <div class="sc">“아이언맨 1편” · 이세윤 하나</div>
+      </button>
+      <button class="step" data-i="1" type="button">
+        <div class="sn">STEP 02 · 타깃</div>
+        <div class="st">3대 타깃 시점 분화</div>
+        <div class="sc">간호사 · 의사 · 보호자</div>
+      </button>
+      <button class="step" data-i="2" type="button">
+        <div class="sn">STEP 03 · 루틴</div>
+        <div class="st">1인칭 전개·희망 반복</div>
+        <div class="sc">같은 문장을 60번</div>
+      </button>
+      <button class="step" data-i="3" type="button">
+        <div class="sn">STEP 04 · MCU</div>
+        <div class="st">핵심 사건 크로스오버</div>
+        <div class="sc">계정이 한 장면에서 만난다</div>
+      </button>
+    </div>
+    <div class="card detail" id="stepDetail"></div>
+
+    <h2 class="sec"><span class="tc">FORMAT</span>75초 네 칸 — 정규도 ±5초</h2>
+    <div class="card">
+      <div class="ruler" aria-hidden="true">
+        <i class="rr1" style="flex:3"></i><i class="rr2" style="flex:32"></i><i class="rr3" style="flex:25"></i><i class="rr4" style="flex:15"></i>
+      </div>
+      <p class="sub" style="margin:-2px 0 12px">가로 폭이 실제 초 비율입니다 — 훅 <b>4%</b> · 갈등 43% · 기준 33% · 희망 20%.</p>
+      <div class="band">
+        <div class="bt">00–03</div>
+        <div class="bb"><b>얼굴 하나 · 대사 한 줄 · 자막 한 줄.</b> 상황이 즉시 읽혀야 합니다.
+          <small>예: 근무표에 빨간 동그라미 + “이번 달 나이트, 열하나.” / 금지: 자기소개·배경설명·풍경·로고·“혹시 아세요?”</small></div>
+      </div>
+      <div class="band">
+        <div class="bt">03–35</div>
+        <div class="bb"><b>갈등.</b> 병동·집·VIP 현장. 이해관계자가 둘 이상 부딪힙니다. 설명은 대사로만.
+          <small>예: “그래서 네가 판단해? 병동 평판 누가 책임져?” / 금지: 나레이션으로 상황 정리, 인물 소개</small></div>
+      </div>
+      <div class="band">
+        <div class="bt">35–60</div>
+        <div class="bb"><b>기준.</b> 해결이 아니라 기준을 세웁니다. 55초에 CTA 한 번.
+          <small>예: “주말 근무는 계약에 없습니다.” / “결정은 어머니가 하시는 거예요.” / 금지: 갑자기 능력자가 문제를 없앰, 악당 응징</small></div>
+      </div>
+      <div class="band">
+        <div class="bt">60–75</div>
+        <div class="bb"><b>희망 + 다음 화 훅 1초 + CTA.</b> 동작으로 보이는 변화 하나, 리프레인 0.8초.
+          <small>예: 사직서를 접고 명함을 편다 / 7시에 데리러 간다 / 금지: 교훈·선언·추상 응원</small></div>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>희망 메시지는 영구 하네스입니다.</b> 현실 고발로 닫지 않습니다. ① 사실로 쓴다(바뀐 것 하나를 동작으로) ② 내일의 약속은 구체적이다(누가·무엇을·언제) ③ 관객에게 남는 한 줄은 초대나 질문이다.</p>
+      <p>쓰면 안 되는 문장: “희망을 잃지 마세요” · “함께하면 바뀝니다” · “반드시 좋아질 거예요”.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">DEC</span>2026년 12월 마스터플랜 (12/6–12/31)</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>기간</th><th>단계</th><th>산출물</th><th>게이트</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="기간"><b>12/6–12/7</b></td>
+              <td data-l="단계"><b>Phase 1</b><br>설정 정렬</td>
+              <td data-l="산출물">설정문서 v0.2 · 9인 표 · 타깃 표기 템플릿 · 두 층·직함·안전선 반영</td>
+              <td data-l="게이트"><b>Gate 1 (12/7)</b><br>가칭 0건 · 직함 불일치 0건</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/8–12/10</b></td>
+              <td data-l="단계"><b>Phase 2</b><br>파일럿 대본</td>
+              <td data-l="산출물">EP-01~03 75초 대본(대사·감정선·연기 지시) · 소재 카드 10장</td>
+              <td data-l="게이트"><b>Gate 2 (12/10)</b><br>3편 95점 + 자문 2명</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/11</b></td>
+              <td data-l="단계"><b>1기 발표</b></td>
+              <td data-l="산출물">선발 명단(유연 선발) · 계약 일정</td>
+              <td data-l="게이트">계약 가능 인원 확정</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/11–12/13</b></td>
+              <td data-l="단계"><b>Phase 3</b><br>촬영</td>
+              <td data-l="산출물">9:16 마스터 3편 · 자막·사운드·AI 표시</td>
+              <td data-l="게이트">이틀 묶음 촬영(EP-03·EP-06 같은 세트)</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/14–12/15</b></td>
+              <td data-l="단계"><b>게시·측정</b></td>
+              <td data-l="산출물">앵커 계정 단독 3편 · 48시간 수치</td>
+              <td data-l="게이트"><b>Gate 3 (12/15)</b><br>완주 35% · 클릭 1,000 · 지원 30명</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/16–12/23</b></td>
+              <td data-l="단계"><b>Phase 4</b><br>양산 준비</td>
+              <td data-l="산출물">의사 계정 개설 판단 · 블록1 15편 소재 · 3매체 변주</td>
+              <td data-l="게이트">앵커 수치 기준 충족 시에만 확장</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/24</b></td>
+              <td data-l="단계"><b>발대식</b></td>
+              <td data-l="산출물">시그니엘 40석 · “병원 밖으로 탈출한 1%의 독립 기념일”</td>
+              <td data-l="게이트">계정·상품 첫 공개</td>
+            </tr>
+            <tr>
+              <td data-l="기간"><b>12/25–12/31</b></td>
+              <td data-l="단계"><b>결산</b></td>
+              <td data-l="산출물">12월 성과 리뷰 · 1월 60부 양산 승인</td>
+              <td data-l="게이트">1월 양산 승인 · Gate 4는 1월 중(D+38)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint hide-sm" style="padding:0 13px 12px">일정은 날짜 순서대로 읽으면 됩니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">GATE</span>네 개의 게이트 — 통과 못 하면 다음으로 안 갑니다</h2>
+    <div class="grid g2">
+      <div class="card tight">
+        <p style="margin:0 0 6px"><span class="tag tg-a">Gate 1 · 12/7</span><b style="font-size:13px">설정</b></p>
+        <ul class="list" style="margin:0;font-size:12.5px">
+          <li>v0.2 폴더 업로드</li>
+          <li>9인 표 확정, <b>(가칭) 0건</b></li>
+          <li>직함·안전선 체크 0건</li>
+          <li>타깃 템플릿 확정 + 작가 동의 회신</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 6px"><span class="tag tg-a">Gate 2 · 12/10</span><b style="font-size:13px">대본</b></p>
+        <ul class="list" style="margin:0;font-size:12.5px">
+          <li>3편 모두 <b>95점 이상</b></li>
+          <li>자문 2명 고증 오류 0건</li>
+          <li>3편 전부 희망 메시지 포함</li>
+          <li>축 ①②③이 각각 한 편 이상 전면</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 6px"><span class="tag tg-t">Gate 3 · 12/18</span><b style="font-size:13px">게시·측정</b></p>
+        <ul class="list" style="margin:0;font-size:12.5px">
+          <li>3편 평균 완주율 <b>35% 이상</b></li>
+          <li><span class="mono">k-rn.kr</span> 클릭 1,000</li>
+          <li>PHD 지원 30명</li>
+          <li>고증 오류 지적 0건</li>
+        </ul>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 6px"><span class="tag tg-t">Gate 4 · 1월 중(D+38)</span><b style="font-size:13px">양산</b></p>
+        <ul class="list" style="margin:0;font-size:12.5px">
+          <li>주 3편 4주 연속 생산</li>
+          <li>45편 소재 확보</li>
+          <li>상위 타깃 2개 확정</li>
+          <li>회차당 제작 단가 확정</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">RISK</span>크리티컬 패스와 리스크</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>리스크</th><th>왜 생기나</th><th>대응</th></tr></thead>
+          <tbody>
+            <tr><td data-l="리스크">Phase 1 지연 → 대본 두 번 쓰기</td><td data-l="왜 생기나">설정이 흔들린 채 대본 착수</td><td data-l="대응">Gate 1 전 대본 착수 금지</td></tr>
+            <tr><td data-l="리스크">타깃 없는 회차가 다시 섞임</td><td data-l="왜 생기나">급하면 타깃 표기를 건너뛰고 대사부터</td><td data-l="대응">타깃 줄 없는 회차는 자동 반려</td></tr>
+            <tr><td data-l="리스크">작가 병목</td><td data-l="왜 생기나">3편을 한 사람이 처음부터 다 씀</td><td data-l="대응">AI가 초안 3안, 작가는 선택·수정·감정선</td></tr>
+            <tr><td data-l="리스크">고증 지적</td><td data-l="왜 생기나">자문을 촬영 후에 붙임</td><td data-l="대응">자문 2명을 Phase 1에서 확약</td></tr>
+            <tr><td data-l="리스크">캐스팅·예산</td><td data-l="왜 생기나">9인이 다 나오면 파일럿이 커짐</td><td data-l="대응">배우 7인, 단역 3인은 목소리 / 2일 묶음 촬영</td></tr>
+            <tr><td data-l="리스크">플랫폼 정책</td><td data-l="왜 생기나">자살·의료 묘사</td><td data-l="대응">정황 묘사만, 게시 전 정책 대조</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3 ============ -->
+  <section class="panel" id="p3">
+
+    <h2 class="sec"><span class="tc">SSOT</span>공용 .md 루프 — 4단계</h2>
+    <p class="sub">기억이 아니라 문서를 읽고 씁니다. 세션이 바뀌어도, 사람이 바뀌어도 같은 것이 나오게 하는 장치입니다.</p>
+    <div class="card">
+      <div class="band">
+        <div class="bt">① 읽기</div>
+        <div class="bb"><b>새 회차 전에 두 문서를 읽는다.</b><small>설정문서 v0.2(세계관·인물·용어) + 이 전략문서(타깃·포맷·검수)</small></div>
+      </div>
+      <div class="band">
+        <div class="bt">② 쓰기</div>
+        <div class="bb"><b>바뀐 것은 그 문서 안에서만 고친다.</b><small>카톡·메일·메모에 따로 적지 않는다. 문서 밖에 적힌 규칙은 다음 회차에 사라진다.</small></div>
+      </div>
+      <div class="band">
+        <div class="bt">③ 기록</div>
+        <div class="bb"><b>변경 이력에 날짜·항목·이유를 한 줄로 남긴다.</b><small>확정과 미확정은 (가칭)·(미확정)·(제안)으로 남겨 둔다. 지우면 판단의 근거가 사라진다.</small></div>
+      </div>
+      <div class="band">
+        <div class="bt">④ 덮어쓰기</div>
+        <div class="bb"><b>같은 이름으로 덮어쓴다.</b><small>버전은 파일명이 아니라 이력으로 관리한다. 드라이브가 이전 버전을 보관한다.</small></div>
+      </div>
+    </div>
+    <div class="callout t">
+      <p><b>이 루프의 목적은 하나입니다</b> — 작가가 설정 정리에 시간을 쓰지 않게 하는 것. 작가는 문서를 읽고 대사만 씁니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">PROMPT</span>지시는 네 요소로</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>요소</th><th>뜻</th><th>이 문서에서</th></tr></thead>
+          <tbody>
+            <tr><td data-l="요소"><b>의도</b></td><td data-l="뜻">왜, 누구에게</td><td data-l="이 문서에서">1장(자료 학습) + 타깃 3축. 누구의 3초를 잡는가</td></tr>
+            <tr><td data-l="요소"><b>절차</b></td><td data-l="뜻">어떤 순서로</td><td data-l="이 문서에서">6단계. 타깃 표기 → 층 → 페르소나 → 75초 → 안전선 → 희망·훅</td></tr>
+            <tr><td data-l="요소"><b>예시</b></td><td data-l="뜻">실제로 어떻게 생겼나</td><td data-l="이 문서에서">EP-01~03 씬표 + 훅 뱅크</td></tr>
+            <tr><td data-l="요소"><b>구조</b></td><td data-l="뜻">변하지 않는 틀</td><td data-l="이 문서에서">75초 네 칸 + 리프레인 + 3축 반복</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:8px">넷이 다 갖춰지면 누가 이어받아도 같은 것이 나옵니다. 하나라도 빠지면 그때마다 다시 설명해야 합니다.</p>
+
+    <h2 class="sec"><span class="tc">STEP</span>한 회차를 쓰는 여섯 단계 — 이 순서를 바꾸지 마세요</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>단계</th><th>할 일</th><th>왜 이 순서인가</th></tr></thead>
+          <tbody>
+            <tr><td data-l="단계"><b>0. 타깃 표기</b></td><td data-l="할 일">이 회차가 ①②③ 중 누구를 정조준하는지, 3초 대사 한 줄과 함께 회차 머리에 적는다</td><td data-l="왜 이 순서인가">이 칸이 비면 회차는 아직 안 쓴 것. 타깃이 정해져야 다음 결정이 한 방향이 된다</td></tr>
+            <tr><td data-l="단계"><b>1. 층</b></td><td data-l="할 일"><code>PHD BLACK</code>(1:1) / <code>PHD CARE</code>(1:다수) 중 하나</td><td data-l="왜 이 순서인가">층이 정해져야 상품·법적 선·대사가 한 방향</td></tr>
+            <tr><td data-l="단계"><b>2. 전면 페르소나</b></td><td data-l="할 일">“내 이야기네”를 터뜨릴 인물 1명. 세윤은 항상 보는 사람(POV)</td><td data-l="왜 이 순서인가">회차마다 주인공이 바뀌면 팔로우 이유가 사라진다. 보는 사람 고정·서는 사람 교체</td></tr>
+            <tr><td data-l="단계"><b>3. 75초로 끊기</b></td><td data-l="할 일">0–3 / 3–35 / 35–60 / 60–75 네 칸에 장면 배분</td><td data-l="왜 이 순서인가">다 쓰고 자르면 리듬이 안 산다. 칸을 먼저 그리고 대사를 넣는다</td></tr>
+            <tr><td data-l="단계"><b>4. 안전선</b></td><td data-l="할 일">직함·의료행위·실존 인물·자극 표현 대조</td><td data-l="왜 이 순서인가">마지막에 하면 대사까지 다시 써야 한다</td></tr>
+            <tr><td data-l="단계"><b>5. 희망·훅</b></td><td data-l="할 일">마지막 15초를 희망 + 다음 화 1초 훅 + CTA로 닫는다</td><td data-l="왜 이 순서인가">엔딩이 비면 저장·팔로우가 안 된다</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout m">
+      <p><b>순서를 지키면 한 편에 2~3시간, 어기면 반나절.</b> 0·1번을 건너뛰고 대사부터 쓰는 것이 지금 원고의 문제입니다. 세계관은 정해져 있는데 회차마다 겨냥하는 사람과 상품이 달라서 3화에서 회사가 거짓말하는 회사가 됐습니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">R&amp;R</span>작가 · AI · 의장 3자 매트릭스</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>작업</th><th>AI</th><th>작가</th><th>의장</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="작업"><b>세계관</b><br><span class="tag tg-n">설정문서</span></td>
+              <td data-l="AI">v0.2 유지, 모순 검사(직함 0건·숫자 0건)</td>
+              <td data-l="작가">말투·의전·현장 디테일</td>
+              <td data-l="의장">두 층·주인공 목표·금지선 확정</td>
+            </tr>
+            <tr>
+              <td data-l="작업"><b>인물</b><br><span class="tag tg-n">9인 시트</span></td>
+              <td data-l="AI">초안, 시그니처 대사 중복 검사</td>
+              <td data-l="작가"><b>이름·나이·성별·결함의 결</b></td>
+              <td data-l="의장">축 배치, 상품 입구가 실제 상품인지</td>
+            </tr>
+            <tr>
+              <td data-l="작업"><b>소재</b><br><span class="tag tg-n">회차 카드</span></td>
+              <td data-l="AI">지원자 사연 비식별 각색 10장</td>
+              <td data-l="작가">감정선·디테일 선별</td>
+              <td data-l="의장">민감 소재 예외 판단</td>
+            </tr>
+            <tr>
+              <td data-l="작업"><b>대본</b><br><span class="tag tg-n">75초</span></td>
+              <td data-l="AI">4단계 초안 + 훅 3안</td>
+              <td data-l="작가"><b>구어체·감정선·연기 지시</b></td>
+              <td data-l="의장">95점 컷</td>
+            </tr>
+            <tr>
+              <td data-l="작업"><b>검수</b><br><span class="tag tg-n">1차</span></td>
+              <td data-l="AI">직함·의료법·금지어·희망 포함·타깃 표기 자동 대조</td>
+              <td data-l="작가">3초 대사 테스트(간호사 3명 중 2명 멈춤)</td>
+              <td data-l="의장">반려/조건부 승인</td>
+            </tr>
+            <tr>
+              <td data-l="작업"><b>게시</b><br><span class="tag tg-n">3매체</span></td>
+              <td data-l="AI">3종 초안·사실 대조·집계</td>
+              <td data-l="작가">숏폼 대사, 스레드 1인칭 문장</td>
+              <td data-l="의장">99점 게이트·배분 판정</td>
+            </tr>
+            <tr>
+              <td data-l="작업"><b>분석</b><br><span class="tag tg-n">주간</span></td>
+              <td data-l="AI">완주·클릭·지원·구독 전환 리포트</td>
+              <td data-l="작가">댓글에서 다음 소재 뽑기</td>
+              <td data-l="의장">어느 타깃이 돈을 만드는가 판정</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <p class="sub" style="margin-top:8px">원칙 한 줄 — <b>AI는 빠짐없이, 사람은 살아 있게.</b> AI가 쓴 대사는 문법이 맞고 정보가 정확한데 숨이 없습니다. 그 숨을 넣는 일이 작가의 일입니다.</p>
+
+    <h2 class="sec"><span class="tc">100</span>검수 100점표 — 직접 채점해 보세요</h2>
+    <p class="sub">촬영 전 95점, 게시 전 99점. 슬라이더를 움직이면 합계가 계산됩니다.</p>
+    <div class="card" id="scoreCard"></div>
+    <div class="callout">
+      <p><b>점수와 별개로 반려되는 네 가지</b> — ① 타깃 표기 1줄 ② 실제로 되는 케어 1장면 ③ 리프레인 “당신의 판단은, 값이 있습니다.” 1회 ④ 고정 댓글 질문 1개. 넷 중 하나라도 빠지면 감점이 아니라 <b>반려</b>입니다.</p>
+      <p>그리고 현직 간호사 자문 2명 통과·고증 오류 0건은 점수와 무관하게 필수입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">3AXIS</span>메시지 무한반복 — 매회 반복하는 세 가지</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>축</th><th>무엇을 반복</th><th>검수 질문</th></tr></thead>
+          <tbody>
+            <tr><td data-l="축"><b>① 제품력</b></td><td data-l="무엇을 반복">실제로 되는 케어 1장면 (혈압·약 정리·인계·퇴원 후 전화·동행)</td><td data-l="검수 질문">그 장면이 우리가 실제로 하는 일인가</td></tr>
+            <tr><td data-l="축"><b>② 메시지</b></td><td data-l="무엇을 반복">고정 문장 1개 + 변화 1개</td><td data-l="검수 질문">추상 응원이 아니라 그 회차의 행동을 가리키는가</td></tr>
+            <tr><td data-l="축"><b>③ 소통</b></td><td data-l="무엇을 반복">고정 댓글 질문 1개, 답글 전수</td><td data-l="검수 질문">이번 화 소재가 댓글에서 나왔는가</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card">
+      <p class="plain" style="margin:0 0 6px"><b>시즌 리프레인 — “당신의 판단은, 값이 있습니다.”</b></p>
+      <p class="plain" style="margin:0">매회 60~75초 자막 카드 0.8초, 같은 위치·같은 폰트. 60편이면 60번. 그 앞에 그 회차 인물이 같은 뜻을 자기 말로 한 번 합니다 — 윤재섭은 “네 판단에도 값이 있어”, 한지원은 “결정은 어머니가 하시는 거예요”. <b>카드가 반복을 만들고, 대사가 의미를 만듭니다.</b></p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4 ============ -->
+  <section class="panel" id="p4">
+
+    <h2 class="sec"><span class="tc">SRC</span>받은 자료 3종 — 실측</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>자료</th><th>구성</th><th>확인한 것</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="자료"><b>① 기획개발안1.docx</b><br>4.10MB</td>
+              <td data-l="구성">A~I 항목, 5화 시놉시스, 후보 10편, 표지 이미지 2장</td>
+              <td data-l="확인한 것">1:1 상주 설정, G-1·G-3·G-4, 표지의 6인 키비주얼·명찰. 12-04 23:39 작성 / 12-05 00:12 수정</td>
+            </tr>
+            <tr>
+              <td data-l="자료"><b>② 래퍼런스 캐릭터 분석.docx</b><br>27KB</td>
+              <td data-l="구성">베스트 7 + 5점 평가표(8×6) + 기타 표 2개 + 공통요소 7 + 신규 6안</td>
+              <td data-l="확인한 것">베스트 7 조합, 5점 척도 항목·배점, 공통요소 7, 신규 6안. 12-03 22:49</td>
+            </tr>
+            <tr>
+              <td data-l="자료"><b>③ 레퍼런스 작품들.pdf</b><br>4.42MB · 6p</td>
+              <td data-l="구성">38작품, 6개 카테고리</td>
+              <td data-l="확인한 것">텍스트 없는 이미지 6장을 150dpi로 렌더해 전부 육안 확인. 5+4+9+4+7+9=<b>38</b> 실측 일치</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">VS</span>원안이 말한 것 vs 우리 기준</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>#</th><th>원안</th><th>우리 기준</th><th>판정</th></tr></thead>
+          <tbody>
+            <tr><td data-l="#">1</td><td data-l="원안">1:1 상주, 30분 진료 + 23시간 30분</td><td data-l="우리 기준">환자 1인 월 55,000원, 간호사 1명이 100명</td><td data-l="판정"><b>불일치</b> → 두 층 분리</td></tr>
+            <tr><td data-l="#">2</td><td data-l="원안">업계 최고 몸값·파격 연봉</td><td data-l="우리 기준">100명 × 27,500원 = 월 275만·연 3,300만(매출)</td><td data-l="판정"><b>계산 미성립</b> → 결말을 ‘팀’으로</td></tr>
+            <tr><td data-l="#">3</td><td data-l="원안">G-1 실존 인물 베이스임을 밝힌다</td><td data-l="우리 기준">지원자·간담회 참석자 기반으로 읽히면 식별·명예훼손</td><td data-l="판정"><b>철회</b></td></tr>
+            <tr><td data-l="#">4</td><td data-l="원안">간호사가 진단·투약으로 사건 해결</td><td data-l="우리 기준">비의료(웰니스). 관찰·기록·교육·동행·조율·초기 대응만</td><td data-l="판정"><b>제한</b></td></tr>
+            <tr><td data-l="#">5</td><td data-l="원안">60~120초</td><td data-l="우리 기준">세로 숏폼 표준 60~90초, 완주율이 전부</td><td data-l="판정"><b>75초 고정(±5)</b></td></tr>
+            <tr><td data-l="#">6</td><td data-l="원안">6인 = VVIP를 상대하는 간호사들</td><td data-l="우리 기준">3대 타깃: ① 1% 간호사 ② 의사·병원 ③ 환자·보호자</td><td data-l="판정">축1만 겨냥 → <b>9인 재편</b></td></tr>
+            <tr><td data-l="#">7</td><td data-l="원안">VVIP 유형 × 윤리 딜레마 15편</td><td data-l="우리 기준">60부 + 타깃별 회전</td><td data-l="판정"><b>45편 공백</b>, 축2·3 전면 0편</td></tr>
+            <tr><td data-l="#">8</td><td data-l="원안">명찰 ‘프라이빗 헬스 디렉터’ / 인물은 간호사</td><td data-l="우리 기준">비의료 표기 원칙</td><td data-l="판정">화면=디렉터, 대사·자격=<b>간호사</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">45</span>벤치마킹 45건 판정 — 13 · 15 · 17</h2>
+    <div class="card">
+      <p class="plain" style="margin:0 0 10px"><b>작품 38편 + 캐릭터 7인 = 45건.</b> 형식 적합성이지 인기 검증이 아닙니다.</p>
+      <div class="brow"><span class="bl">적합(차용 가능)</span><span class="bnum">13건 · 28.9%</span></div>
+      <div class="brow"><span class="bl">부분 차용(구조·캐릭터만)</span><span class="bnum">15건 · 33.3%</span></div>
+      <div class="brow"><span class="bl">부적합(폐기 권고)</span><span class="bnum">17건 · 37.8%</span></div>
+      <div class="btrack" style="height:10px;margin:2px 0 10px"><i class="i-ok" style="width:28.9%"></i><i class="i-part" style="width:33.3%"></i><i class="i-no" style="width:37.8%"></i></div>
+      <p class="plain" style="margin:10px 0 0;color:var(--muted);font-size:12px">작품만 보면 9 / 13 / 16, 캐릭터는 4 / 2 / 1입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">5Q</span>5대 기준 통과율 — 형식이 병목</h2>
+    <div class="card" id="critBars"></div>
+    <div class="callout m">
+      <p><b>①②③을 모두 통과한 작품은 38편 중 두 편뿐입니다</b> — 「간호사 이야기(남자 중환자실)」와 「나는 간호사, 사람입니다」. 나머지는 45분을 75초로 자르는 방식으로만 쓸 수 있는데, 그건 압축이 아니라 발췌입니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">CAT</span>카테고리별 판정</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>묶음</th><th class="num">적합</th><th class="num">부분</th><th class="num">부적합</th><th>한 줄</th></tr></thead>
+          <tbody>
+            <tr><td data-l="묶음">미국·캐나다 드라마 5</td><td data-l="적합" class="num">0</td><td data-l="부분" class="num">2</td><td data-l="부적합" class="num">3</td><td data-l="한 줄">30분 시트콤·약물 누적 아크. 훅 없음</td></tr>
+            <tr><td data-l="묶음">영국·일본 드라마 4</td><td data-l="적합" class="num">0</td><td data-l="부분" class="num">2</td><td data-l="부적합" class="num">2</td><td data-l="한 줄">「순백」이 원안 톤의 출처</td></tr>
+            <tr><td data-l="묶음">국내 웹툰·만화 9</td><td data-l="적합" class="num"><b>6</b></td><td data-l="부분" class="num">3</td><td data-l="부적합" class="num">0</td><td data-l="한 줄"><b>가장 쓸 수 있는 묶음.</b> 4컷=75초 4칸</td></tr>
+            <tr><td data-l="묶음">해외 만화·그래픽노블 4</td><td data-l="적합" class="num">1</td><td data-l="부분" class="num">1</td><td data-l="부적합" class="num">2</td><td data-l="한 줄">수퍼히어로·SF는 세계관과 정반대</td></tr>
+            <tr><td data-l="묶음">해외 소설 7</td><td data-l="적합" class="num">0</td><td data-l="부분" class="num">0</td><td data-l="부적합" class="num">7</td><td data-l="한 줄">시대극·모험물. 전원 폐기</td></tr>
+            <tr><td data-l="묶음">에세이·논픽션 9</td><td data-l="적합" class="num">2</td><td data-l="부분" class="num">5</td><td data-l="부적합" class="num">2</td><td data-l="한 줄"><b>1인칭의 원천.</b> 소재 광산</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">WHY</span>왜 부적합인가 — 다섯 가지 이유</h2>
+    <div class="grid g2">
+      <div class="card tight">
+        <p style="margin:0 0 4px"><span class="tag tg-a">① 톤</span><b style="font-size:13px">신뢰를 깎는 세계관</b></p>
+        <p class="plain" style="font-size:12.5px">순백(VIP 권력투쟁)·The Good Nurse(연쇄살인)·노 에인절스(술·섹스 코미디)·너스 재키(약물중독). <b>원안의 “VVIP 비밀 세계”와 “태움”이 여기서 나왔습니다.</b> 네 편을 빼면 톤이 바뀝니다.</p>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 4px"><span class="tag tg-a">② 시대</span><b style="font-size:13px">장면을 옮길 수 없음</b></p>
+        <p class="plain" style="font-size:12.5px">나이팅게일 4편, Cherry Ames 3편, 1962년 더 너시스. 1930~60년대 런던·미국 병동이라 한국 2026년 병동에 그대로 못 옮깁니다.</p>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 4px"><span class="tag tg-a">③ 장르</span><b style="font-size:13px">직업과 판타지의 결합</b></p>
+        <p class="plain" style="font-size:12.5px">마블 Night Nurse(수퍼히어로), Nurse Nurse(SF). 우리 세계관과 정반대 방향입니다.</p>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 4px"><span class="tag tg-a">④ 형식</span><b style="font-size:13px">훅도 완결도 없음</b></p>
+        <p class="plain" style="font-size:12.5px">게팅 온 등 시트콤은 앙상블·회차 누적 구조. 첫 3초를 뽑아낼 얼굴과 한 줄이 없습니다.</p>
+      </div>
+      <div class="card tight" style="grid-column:1/-1">
+        <p style="margin:0 0 4px"><span class="tag tg-a">⑤ 법·제도</span><b style="font-size:13px">해결 방식이 우리 법에서 금지</b></p>
+        <p class="plain" style="font-size:12.5px">38편 중 <b>26편이 해외</b>. NP·PA 처방 권한, 상주 간호, 병원 정치를 전제로 한 갈등 해결은 2025-06-21 시행 간호법 아래 한국에서 성립하지 않습니다. <b>PA 권한은 ‘병원 안’에서만</b> — 병원 밖 1:1 상주·재택 처치는 이 제도로 정당화되지 않습니다.</p>
+      </div>
+    </div>
+
+    <h2 class="sec"><span class="tc">3COL</span>레퍼런스를 세 칸으로 나눈다</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>칸</th><th>무엇을 얻는 곳</th><th>쓰는 방식</th></tr></thead>
+          <tbody>
+            <tr><td data-l="칸"><b>A. 캐릭터 사전</b></td><td data-l="무엇을 얻는 곳">재키·너시스(2020)·트래블너스·너스의일·간호일지·안녕간호사·오탄코·아오이 + 캐릭터 7인</td><td data-l="쓰는 방식">캐릭터 시트 쓸 때만 연다. 대본 단계에서는 닫는다</td></tr>
+            <tr><td data-l="칸"><b>B. 소재·에피소드 원천</b></td><td data-l="무엇을 얻는 곳">웹툰 6편 + 논픽션 8편 (총 14편)</td><td data-l="쓰는 방식">회차 소재 카드로 바꿔 쓴다. 원작 장면 복사 금지</td></tr>
+            <tr><td data-l="칸"><b>C. 형식 교과서</b></td><td data-l="무엇을 얻는 곳"><b>현재 0편</b></td><td data-l="쓰는 방식">새로 사 와야 한다 — 아래 대체 레퍼런스</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>A는 충분하고 B도 14편, C가 비어 있습니다.</b> 60부를 만들 때 실제로 막히는 지점은 C입니다. 작가가 아무리 좋은 캐릭터를 써도, 75초를 여는 법을 모르면 3초에 사람이 안 멈춥니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">ALT</span>대체 숏폼 레퍼런스 — 형식은 여기서만 배운다</h2>
+    <div class="grid g2">
+      <div class="card tight">
+        <p style="margin:0 0 4px"><span class="tag tg-t">최우선</span><b style="font-size:13px">「바이탈사인」</b></p>
+        <p class="plain" style="font-size:12.5px">고려대의료원, 2026-03-04 공개. 권역응급의료센터 배경 <b>회당 1~3분 세로 숏폼 드라마</b>, 이종혁 등 출연, 고대병원 유튜브(의료기관 최초 구독 100만)·MBC every1 주 3회. <b>병원 브랜드가 직접 만든 첫 의료 숏폼 드라마</b> — 목적이 우리와 같습니다.</p>
+        <p class="plain" style="font-size:12px;color:var(--muted);margin-top:6px">확인할 것: 브랜드 노출 초수 / 회차 끝 CTA / 간호사 비중 / 고증 검수 주체</p>
+      </div>
+      <div class="card tight">
+        <p style="margin:0 0 4px"><span class="tag tg-t">1인칭 원형</span><b style="font-size:13px">「전지적 짝사랑 시점」</b></p>
+        <p class="plain" style="font-size:12.5px">2016, 와이낫미디어. 웹드라마 최초 <b>1억 뷰</b>. 회당 2분 내외, 원테이크, 내레이션·대사 교차, 시즌 합계 75편. 모든 인물의 속마음이 들리는 구조로 “내 얘긴데”를 만들었습니다.</p>
+        <p class="plain" style="font-size:12px;color:var(--muted);margin-top:6px">우리와 다른 점 하나 — 이 작품은 한 사건을 <b>여러 화자의 내레이션</b>으로, 우리는 <b>계정</b>으로 나눕니다. 형식 검증은 끝났고 남은 것은 계정 운영입니다.</p>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>간호사 숏폼 채널</th><th>규모</th><th>무엇으로 잡는가</th></tr></thead>
+          <tbody>
+            <tr><td data-l="간호사 숏폼 채널">옆집간호사 구슬언니</td><td data-l="규모">구독 26만 · 누적 2억 7,400만</td><td data-l="무엇으로 잡는가">상황극+상식. “연차별 앰플 따는 법” 800만 뷰</td></tr>
+            <tr><td data-l="간호사 숏폼 채널">가노가노</td><td data-l="규모">구독 10만 · 누적 3,200만</td><td data-l="무엇으로 잡는가">나이트 근무 브이로그·병원 썰</td></tr>
+            <tr><td data-l="간호사 숏폼 채널">알엔지야TV</td><td data-l="규모">구독 9만</td><td data-l="무엇으로 잡는가">20년차 베테랑의 실무 강의</td></tr>
+            <tr><td data-l="간호사 숏폼 채널">두팔짱</td><td data-l="규모">구독 8만</td><td data-l="무엇으로 잡는가">간호사 대상 코미디</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint" style="padding:0 13px 12px">① 타깃의 3초를 지금 차지하는 것은 드라마가 아니라 이 채널들입니다. 우리는 그 포맷에 <b>서사와 계정</b>을 얹는 차별화를 합니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">FIRST</span>시간이 없으면 이 다섯 편만</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>기준</th><th>작품</th><th>왜</th></tr></thead>
+          <tbody>
+            <tr><td data-l="기준">① 3초 훅</td><td data-l="작품">어쩌다 간호사(4컷)</td><td data-l="왜">첫 컷이 곧 3초. 훅이 아니라 구조</td></tr>
+            <tr><td data-l="기준">② 75초 완결</td><td data-l="작품">간호사 마음 일기</td><td data-l="왜">회차 독립 + 감정 꺾임 1회</td></tr>
+            <tr><td data-l="기준">③ 세로·1인칭</td><td data-l="작품">간호사 이야기(남자 중환자실)</td><td data-l="왜">5기준 전부 통과, 웹툰 유일</td></tr>
+            <tr><td data-l="기준">④ 한국 정합</td><td data-l="작품">나는 간호사, 사람입니다</td><td data-l="왜">2020년대 한국 병동의 언어·노동·죽음</td></tr>
+            <tr><td data-l="기준">⑤ 톤</td><td data-l="작품">나는 간호사, 사람입니다</td><td data-l="왜">고발을 공감으로 바꾸는 문장 훈련</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 5 ============ -->
+  <section class="panel" id="p5">
+
+    <h2 class="sec"><span class="tc">7</span>작가가 개발·제출할 7대 항목</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>#</th><th>항목</th><th>기한</th><th>통과 기준</th></tr></thead>
+          <tbody>
+            <tr><td data-l="#">1</td><td data-l="항목"><b>캐릭터</b> — 9인 시트</td><td data-l="기한">12/07</td><td data-l="통과 기준">(가칭) 0건, 9인 전원 타깃 축 1개씩</td></tr>
+            <tr><td data-l="#">2</td><td data-l="항목"><b>세계관</b> — 두 층·규칙·안전선·용어 8</td><td data-l="기한">12/07</td><td data-l="통과 기준">숫자·직함·안전선 위반 0건</td></tr>
+            <tr><td data-l="#">3</td><td data-l="항목"><b>캐릭터 시놉</b> — 앵커 12 + 의사 4 + 보호자 4</td><td data-l="기한">12/10</td><td data-l="통과 기준">소재 고갈 없음, 계정 간 사실 일치</td></tr>
+            <tr><td data-l="#">4</td><td data-l="항목"><b>매체별 특화 소재</b> — 숏폼·스레드·카드</td><td data-l="기한">12/10</td><td data-l="통과 기준">3종의 사실·수치 동일</td></tr>
+            <tr><td data-l="#">5</td><td data-l="항목"><b>관계의 형성</b> — 관계도 + 전환표 6쌍</td><td data-l="기한">12/10</td><td data-l="통과 기준">동업자 3쌍 지정, 회차 전환점 명시</td></tr>
+            <tr><td data-l="#">6</td><td data-l="항목"><b>킬러 에피소드</b> — EP-03 + 모녀 편 뼈대</td><td data-l="기한">12/10</td><td data-l="통과 기준">3축이 각각 “내 이야기” 한 줄</td></tr>
+            <tr><td data-l="#">7</td><td data-l="항목"><b>팬 확보 전략</b> — 훅 6·리프레인·댓글·크로스오버</td><td data-l="기한">12/10</td><td data-l="통과 기준">파일럿 3편에 전부 적용</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout t">
+      <p><b>먼저 답해 주실 셋.</b> ① 9인의 이름과 결함(12/07) ② 앵커 12편 아크(12/10) ③ EP-03 킬러 회차 최종 대본(12/10). 나머지 넷은 이 셋이 정해진 뒤 AI가 초안을 대고 작가가 고치면 됩니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">CAST</span>9인 캐릭터 — 결함·시그니처·금지선</h2>
+    <p class="sub">이름을 누르면 펼쳐집니다. 결함은 능력의 반대말이 아니라 <b>능력의 대가</b>입니다.</p>
+    <div id="castList"></div>
+
+    <h2 class="sec"><span class="tc">EP</span>파일럿 3편 — 초 단위 씬표</h2>
+    <div id="epList"></div>
+
+    <h2 class="sec"><span class="tc">3CAM</span>EP-03 「퇴원」 — 한 사건, 세 계정</h2>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>계정</th><th>0–3초</th><th>3–60초</th><th>60–75초</th></tr></thead>
+          <tbody>
+            <tr>
+              <td data-l="계정"><b>한정우</b><br><span class="tag tg-t">축2</span></td>
+              <td data-l="0–3초">“제 외래는 3분입니다.”</td>
+              <td data-l="3–60초">퇴원 설명. “퇴원하면, 그다음은 제가 못 봅니다”</td>
+              <td data-l="60–75초">“오늘도 서른 명을 집으로 보냈습니다” + 약봉투 쿠키</td>
+            </tr>
+            <tr>
+              <td data-l="계정"><b>한지원</b><br><span class="tag tg-a">축1</span></td>
+              <td data-l="0–3초">“3년 만의 첫 방문입니다.”</td>
+              <td data-l="3–60초">약봉투 셋, 같은 성분 중복</td>
+              <td data-l="60–75초">“결정은 어머니가 하시는 거예요” + 명함 쿠키</td>
+            </tr>
+            <tr>
+              <td data-l="계정"><b>김영수</b><br><span class="tag tg-m">축3</span></td>
+              <td data-l="0–3초">“병원에서는 괜찮다는데.”</td>
+              <td data-l="3–60초">밤에 어머니가 약을 두 번 드신다</td>
+              <td data-l="60–75초">“누가 좀 봐주세요” + 앵커 계정 태그</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="scroll-hint" style="padding:0 13px 12px">게시: 의사 18:00 → 간호사 20:00 → 보호자 22:00. 세 편 마지막 1초에 같은 약봉투가 다른 손에.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">SAFE</span>안전선 — 할 수 있는 것 / 없는 것</h2>
+    <div class="grid g2">
+      <div class="card tight" style="border-left:3px solid var(--teal)">
+        <p style="margin:0 0 6px"><span class="tag tg-t">할 수 있는 것</span></p>
+        <p class="plain" style="margin:0">관찰 · 기록 · 교육 · 동행 · 조율 · 초기 대응과 이송 판단 · 투약 확인(처방 범위 안) · 가족 교육</p>
+      </div>
+      <div class="card tight" style="border-left:3px solid var(--accent)">
+        <p style="margin:0 0 6px"><span class="tag tg-a">없는 것</span></p>
+        <p class="plain" style="margin:0">진단 · 처방 · 임의 투약 · 무면허 시술 · <b>의료기관 없이 1:1 상주 간호</b></p>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:hidden">
+      <div class="tw">
+        <table class="t stack">
+          <thead><tr><th>#</th><th>대목</th><th>수정</th></tr></thead>
+          <tbody>
+            <tr><td data-l="#">a</td><td data-l="대목">G-1 실존 인물 베이스</td><td data-l="수정"><b>철회.</b> “실제 간호 현장 취재 기반, 인물·사건은 모두 가상”</td></tr>
+            <tr><td data-l="#">b</td><td data-l="대목">EP-02~03 두바이 왕자</td><td data-l="수정">가상 왕국 <b>자파드</b>로 교체</td></tr>
+            <tr><td data-l="#">c</td><td data-l="대목">국민 여배우 50대·화장품·건강식품</td><td data-l="수정">40대 배우 + 유통 사업으로 복합화</td></tr>
+            <tr><td data-l="#">d</td><td data-l="대목">“절대 해서는 안 될 일”(규정 없음)</td><td data-l="수정">위 표를 기준으로 대사에 선을 명시</td></tr>
+            <tr><td data-l="#">e</td><td data-l="대목">EP-01 “죽음까지 생각한다”</td><td data-l="수정">정황 묘사만(사직서·빈 복도·약통), 회복 국면에 도움 요청 1줄</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div class="callout">
+      <p><b>“넘고 싶은 유혹”과 “넘지 않는 판단”이 이 드라마의 긴장입니다.</b> 간호사가 선을 넘어 사건을 해결하면 그 장면은 멋있지만, 그 장면 하나로 회사가 파는 것의 근거가 무너집니다.</p>
+    </div>
+
+    <h2 class="sec"><span class="tc">17</span>작가님께 요청하는 17건</h2>
+    <p class="sub">확인한 항목은 눌러서 체크해 두세요. 체크 상태는 저장됩니다.</p>
+    <div class="chk-head"><span class="mono" id="chkCount">0 / 17</span><button class="reset" id="chkReset" type="button">전체 해제</button></div>
+    <div id="chkList"></div>
+  </section>
+
+  <div class="foot">
+    <p><b>SECRET NURSES 마스터 북 v1.6</b> · 2026-12-05 · 원문 <span class="mono">2026-12-05-SECRET-NURSES-숏폼-멀티페르소나-전략.md</span> (v1.6)와 같은 내용입니다.</p>
+    <p>표기 원칙 — 자격은 <b>간호사</b>, 화면 직함은 <b>프라이빗 헬스 디렉터</b>, 작품 제목은 <b>SECRET NURSES</b>. 숫자는 대사에 쓰지 않습니다.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- tabs ---------- */
+  var tabBtns = document.querySelectorAll('.tab-btn');
+  function showTab(name) {
+    tabBtns.forEach(function (b) { b.classList.toggle('active', b.dataset.tab === name); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === name); });
+    window.scrollTo(0, 0);
+  }
+  tabBtns.forEach(function (b) {
+    b.addEventListener('click', function () { showTab(b.dataset.tab); });
+  });
+
+  /* ---------- funnel ---------- */
+  var funnelData = {
+    dec: {
+      label: '12월 파일럿 · 3편',
+      rows: [
+        ['1', '노출', 100000, '숏폼 3초 노출 수 · 3편 합산'],
+        ['2', '3초 유지', 45000, '45% · 가정, 파일럿 실측 후 확정'],
+        ['3', '완주(60초+)', 35000, '35% · 문서 KPI 기준과 동일'],
+        ['4', '저장 + 자기경험 댓글', 2000, '조회의 2%'],
+        ['5', 'k-rn.kr 클릭', 1000, '조회의 1.0% · 인스타 실측 0.86%에서 보정'],
+        ['6', 'PHD 지원 완료', 30, '랜딩 도달 80% × 완료 3.75%'],
+        ['7', 'B2B 문의', 3, '축2 편 노출당 1건 가정']
+      ]
+    },
+    q1: {
+      label: '2026 Q1 · 39편',
+      rows: [
+        ['1', '노출', 600000, '주 3편 × 13주, 편당 1.5만'],
+        ['2', '3초 유지', 300000, '50%'],
+        ['3', '완주(60초+)', 228000, '38%'],
+        ['4', '저장 + 자기경험 댓글', 15000, '조회의 2.5%'],
+        ['5', 'k-rn.kr 클릭', 6000, '조회의 1.0%'],
+        ['6', 'PHD 지원 완료', 200, 'Q1 누적'],
+        ['7', 'B2B 문의', 12, 'Q1 누적']
+      ]
+    },
+    y1: {
+      label: '2026년 12월',
+      rows: [
+        ['1', '노출', 6000000, '연말 누적'],
+        ['2', '3초 유지', 3300000, '55%'],
+        ['3', '완주(60초+)', 2400000, '40%'],
+        ['4', '저장 + 자기경험 댓글', 180000, '조회의 3%'],
+        ['5', 'k-rn.kr 클릭', 66000, '조회의 1.1%'],
+        ['6', 'PHD 지원 완료', 1200, '누적'],
+        ['7', 'B2B 문의', 40, '누적']
+      ]
+    }
+  };
+  var funnelEl = document.getElementById('funnel');
+  function fmt(n) { return n.toLocaleString('ko-KR'); }
+  function renderFunnel(key) {
+    var d = funnelData[key];
+    var max = d.rows[0][2];
+    funnelEl.innerHTML = d.rows.map(function (r) {
+      var pct = Math.pow(r[2] / max, 0.42) * 100;
+      return '<div class="frow">' +
+        '<div class="frow-head"><span class="fstep">' + r[0] + '</span>' +
+        '<span class="fname">' + r[1] + '</span>' +
+        '<span class="fval">' + fmt(r[2]) + '</span></div>' +
+        '<div class="fbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+        '<div class="fmeta">' + r[3] + '</div></div>';
+    }).join('');
+  }
+  document.querySelectorAll('#fseg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#fseg button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      renderFunnel(b.dataset.f);
+    });
+  });
+  renderFunnel('dec');
+
+  /* ---------- scenarios ---------- */
+  var scen = {
+    a: {
+      name: '보수', tag: 'tg-n',
+      dec: { pick: '2명', per: '3명', sub: 6, rev: 330000, con: 145110, cash: -11854890 },
+      q1: { n: 3, sub: 60, rev: 3300000, con: 1451100, revQ: 5445000, cash4: -67501590 },
+      y: { n: 10, sub: 300, rev: 16500000, con: 7255500, cash: -17744500, annual: '1.98억' },
+      bep: '2027년 이후', note: '연말 300명 &lt; 손익분기 1,034명. 1기 규모를 키우거나 고정비를 줄여야 합니다.'
+    },
+    b: {
+      name: '기본', tag: 'tg-t',
+      dec: { pick: '5명', per: '5명', sub: 25, rev: 1375000, con: 604625, cash: -11395375 },
+      q1: { n: 8, sub: 240, rev: 13200000, con: 5804400, revQ: 21860000, cash4: -53982175 },
+      y: { n: 20, sub: 1400, rev: 77000000, con: 33859000, cash: 8859000, annual: '9.24억' },
+      bep: '2026년 3분기', note: '간호사 20명·구독자 1,400명이면 연말 월 +886만 원. 12월~Q1에 5,400만 원이 필요합니다.'
+    },
+    c: {
+      name: '공격', tag: 'tg-a',
+      dec: { pick: '10명', per: '10명', sub: 100, rev: 5500000, con: 2418500, cash: -9581500 },
+      q1: { n: 15, sub: 750, rev: 41250000, con: 18138750, revQ: 70125000, cash4: -15165250 },
+      y: { n: 40, sub: 4000, rev: 220000000, con: 96740000, cash: 71740000, annual: '26.4억' },
+      bep: '2026년 4월', note: '3월에 이미 750명. 4월에 손익분기, 연말 월 +7,174만 원. 대신 1기 10명을 12월에 세워야 합니다.'
+    }
+  };
+  function won(n) {
+    var a = Math.abs(n);
+    if (a >= 100000000) return (a / 100000000).toFixed(2).replace(/\.00$/, '') + '억';
+    if (a >= 10000) return Math.round(a / 10000) + '만';
+    return fmt(a);
+  }
+  function renderScen(key) {
+    var s = scen[key];
+    document.getElementById('scenCard').innerHTML =
+      '<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">' +
+        '<span class="tag ' + s.tag + '">' + s.name + '</span>' +
+        '<b style="font-size:13.5px">시나리오 ' + s.name + '</b>' +
+        '<span class="mono" style="margin-left:auto;font-size:11px;color:var(--muted)">BEP ' + s.bep + '</span>' +
+      '</div>' +
+      '<div class="tw"><table class="t stack"><thead><tr><th>구간</th><th>규모</th><th>월 매출</th><th>회사 기여</th><th>현금</th></tr></thead><tbody>' +
+        '<tr><td data-l="12월">선발 ' + s.dec.pick + ' · 1인당 ' + s.dec.per + '</td>' +
+          '<td data-l="구독자">' + fmt(s.dec.sub) + '명</td>' +
+          '<td data-l="월 매출">' + won(s.dec.rev) + ' 원</td>' +
+          '<td data-l="회사 기여">' + won(s.dec.con) + ' 원</td>' +
+          '<td data-l="월 순현금">' + (s.dec.cash < 0 ? '−' : '+') + won(s.dec.cash) + ' 원</td></tr>' +
+        '<tr><td data-l="Q1 말">간호사 ' + s.q1.n + '명</td>' +
+          '<td data-l="구독자">' + fmt(s.q1.sub) + '명</td>' +
+          '<td data-l="월 매출">' + won(s.q1.rev) + ' 원</td>' +
+          '<td data-l="회사 기여">' + won(s.q1.con) + ' 원</td>' +
+          '<td data-l="4개월 누적">' + (s.q1.cash4 < 0 ? '−' : '+') + won(s.q1.cash4) + ' 원</td></tr>' +
+        '<tr><td data-l="2026년 말">간호사 ' + s.y.n + '명</td>' +
+          '<td data-l="구독자">' + fmt(s.y.sub) + '명</td>' +
+          '<td data-l="월 매출">' + won(s.y.rev) + ' 원<br><span class="mono" style="font-size:11px;color:var(--muted)">연 ' + s.y.annual + '</span></td>' +
+          '<td data-l="회사 기여">' + won(s.y.con) + ' 원</td>' +
+          '<td data-l="월 순현금">' + (s.y.cash < 0 ? '−' : '+') + won(s.y.cash) + ' 원</td></tr>' +
+      '</tbody></table></div>' +
+      '<p class="plain" style="margin-top:10px;font-size:12.5px;color:var(--muted)">' + s.note + '</p>';
+  }
+  document.querySelectorAll('#sseg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#sseg button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      renderScen(b.dataset.s);
+    });
+  });
+  renderScen('b');
+
+  /* ---------- steps ---------- */
+  var steps = [
+    {
+      n: 'STEP 1 · 앵커', t: '앵커 캐릭터·세계관 정렬',
+      why: '앵커가 없으면 시청자가 설 자리가 없습니다. 회차마다 주인공이 바뀌면 팔로우 이유가 사라지고, 세계관이 흔들린 채 대본을 쓰면 4편째부터 전부 다시 씁니다.',
+      how: 'BLACK/CARE 두 층 · 9인 표 · 화면 직함 · G-1 철회 · 타깃 표기 템플릿을 확정하고, 앵커의 시그니처(인계 전 이름 세 번)와 한 줄을 못 박습니다.',
+      ai: '세계관 v0.2 · 9인 시트 · 타깃 표기 템플릿',
+      w: '앵커의 목소리 · 시그니처 대사 · 이름 확정',
+      gate: 'Phase 1 Gate (D+2) — (가칭) 0건, 직함 불일치 0건, 타깃 템플릿 확정'
+    },
+    {
+      n: 'STEP 2 · 타깃', t: '3대 타깃 페르소나 시점 분화',
+      why: '3초에 누가 멈추는지 정해져야 75초가 성립합니다. 인물을 늘리는 일이 아니라, 각 인물이 어느 타깃을 정조준하는지 정하는 일입니다.',
+      how: '9인 카드마다 “하는 말 / 원하는 것 / 상품 입구 / 첫 등장 / 1인칭 시선”을 채우고 계정별로 묶습니다. 파일럿 3편 안에 ①②③이 각각 전면에 섭니다.',
+      ai: '인물별 카드 초안 · 지원자 사연 비식별 소재',
+      w: '1인칭 말투 · 호칭 · 아는 것과 모르는 것',
+      gate: '파일럿 3편에 축 ①②③이 각각 한 번씩 전면'
+    },
+    {
+      n: 'STEP 3 · 루틴', t: '개별 계정 전개 & 희망 메시지 무한반복',
+      why: '같은 문장이 매회 반복돼야 3편만 본 사람도 기억합니다. 형식이 루틴이면 시청자는 “이 계정은 이 말을 하는 곳”이라고 기억합니다.',
+      how: '0–3 / 3–35 / 35–60 / 60–75로 끊고 60~75에 동작으로 보이는 변화를 넣습니다. 리프레인 카드·제품 장면 1개·회차별 CTA 파라미터를 붙입니다.',
+      ai: '75초 4단계 초안 · 3축 체크 · 회차별 파라미터',
+      w: '파일럿 3편 최종 대본 · 감정선 · 연기 지시',
+      gate: 'Gate 2 — 3편 95점 + 자문 2명 통과'
+    },
+    {
+      n: 'STEP 4 · MCU', t: '핵심 사건 크로스오버',
+      why: '계정을 넘어 만나야 한 사건이 세 배로 읽힙니다. 앵커가 자리 잡은 뒤에 열어야 새 계정이 앵커 시청자를 그대로 받습니다.',
+      how: '사건 카드 1장을 계정별 1인칭으로 쪼개고, 소품 쿠키·시간차 게시·태그를 설계합니다. 시즌 2회 크로스오버(VIP 응급·PHD 합류)를 미리 잡습니다.',
+      ai: '사건 카드 · 계정별 변주 초안 · 교차 링크 검수',
+      w: '같은 사건의 3시점 대본 · 쿠키 · 크로스오버 1편',
+      gate: '계정 확장 조건(완주 35% + “의사 시점도 보고 싶다” 반응)'
+    }
+  ];
+  function renderStep(i) {
+    var s = steps[i];
+    document.getElementById('stepDetail').innerHTML =
+      '<div style="display:flex;align-items:baseline;gap:8px;margin-bottom:8px">' +
+        '<span class="mono" style="font-size:10.5px;color:var(--accent);font-weight:700">' + s.n + '</span>' +
+        '<b style="font-size:14px">' + s.t + '</b></div>' +
+      '<div class="drow"><b>WHY</b><div>' + s.why + '</div></div>' +
+      '<div class="drow"><b>HOW</b><div>' + s.how + '</div></div>' +
+      '<div class="drow"><b>AI</b><div>' + s.ai + '</div></div>' +
+      '<div class="drow"><b>작가</b><div>' + s.w + '</div></div>' +
+      '<div class="drow"><b>GATE</b><div>' + s.gate + '</div></div>';
+  }
+  document.querySelectorAll('.step').forEach(function (p) {
+    p.addEventListener('click', function () {
+      document.querySelectorAll('.step').forEach(function (x) { x.classList.remove('on'); });
+      p.classList.add('on');
+      renderStep(Number(p.dataset.i));
+    });
+  });
+  renderStep(0);
+
+  /* ---------- benchmark bars ---------- */
+  var crit = [
+    ['① 0~3초 훅', 9, '국내 웹툰 6/9 통과', '해외 소설 0/7'],
+    ['② 75초 완결', 10, '국내 웹툰 6/9', '해외 드라마 0/9'],
+    ['③ 세로·1인칭', 6, '논픽션 5/9', '만화 0/4 — 최저'],
+    ['④ 한국 정합', 12, '국내 웹툰 9/9', '해외 26편 전제'],
+    ['⑤ 희망·웰니스 톤', 17, '논픽션·웹툰', '해외 드라마 1/9']
+  ];
+  document.getElementById('critBars').innerHTML = crit.map(function (c) {
+    var pct = (c[1] / 38) * 100;
+    return '<div class="brow"><span class="bl">' + c[0] + '<span style="color:var(--muted);font-size:10.5px"> · ' + c[2] + '</span></span>' +
+      '<span class="bnum">' + c[1] + '/38 · ' + pct.toFixed(0) + '%</span>' +
+      '<div class="btrack" style="grid-column:1/-1"><i class="i-ok" style="width:' + pct.toFixed(1) + '%"></i></div></div>';
+  }).join('') + '<p class="plain" style="margin:8px 0 0;font-size:11.5px;color:var(--muted)">③이 16%로 최저입니다. 세로 1인칭에 가장 가까운 묶음이 드라마가 아니라 <b>논픽션 5편</b>이라는 뜻입니다.</p>';
+
+  /* ---------- cast ---------- */
+  var cast = [
+    {
+      name: '이세윤', axis: '①', role: '앵커 · 35세 · 9년',
+      flaw: '아닌 걸 보고도 입을 다물지 못한다. 그 대가를 자기 몸으로 치른다 / 환자의 맥박은 세심하게 보면서 자기 몸은 안 본다',
+      sig: '인계 전에 환자 이름을 세 번 부른다 (이유는 시즌 후반 회수)',
+      line: '“이번 달 나이트, 열하나.” / “환자 열 명은 살렸는데, 내 하루는 못 살렸다.” / “제가 본 걸 못 본 척하면, 그다음엔 누가 봅니까.”',
+      want: '빚을 끝내는 것. 탐욕이 아니라 계산',
+      no: '자기파괴(약물·거짓말·자해) 금지. 결함은 “입을 못 다무는 것” 하나로 충분. 자살 사고는 정황으로만, 회복에 도움 요청 1줄'
+    },
+    {
+      name: '윤재섭', axis: '①', role: '현실주의자 · 47세 · 15년',
+      flaw: '사람을 값으로 먼저 읽는다. 그래서 정이 없다는 소리를 듣는다',
+      sig: '계약서에 볼펜으로 줄을 긋는다. 말보다 조항이 먼저',
+      line: '“야간수당 1.5배. 이거 안 적혀 있으면 나 안 해.” / “다들 그렇게 하는 거랑, 계약에 있는 거랑은 달라요.” / “급한 사람이 제일 많이 떼여.”',
+      want: '노동의 값. 회사가 간호사 몫 50%를 공개하는 이유를 이 사람 입으로 말한다',
+      no: '돈 밝히는 사람으로만 그리지 않는다. 그가 지키는 건 자기 값이 아니라 <b>뒤에 오는 사람의 값</b>'
+    },
+    {
+      name: '백이슬', axis: '①', role: '과몰입·번아웃 · 29세 · 5년',
+      flaw: '오지랖이 사고를 만든다. 그리고 자기가 지친 걸 마지막에 안다',
+      sig: '환자에게 다정하고, 자신에게만 말이 없다',
+      line: '“선배, 저 진짜 그만둘까요?” / “환자한테는 다 잘해주면서, 저는 왜 저한테만 못 하죠?” / “오늘 생일인데, 나이트예요.”',
+      want: '번아웃의 얼굴. 이직 고민 중인 20대 후반이 자기 얘기로 본다',
+      no: '우울을 미화하지 않는다. 지친 상태를 정확히 보여주고 도움을 청하는 장면을 반드시 붙인다'
+    },
+    {
+      name: '한지원', axis: '①', role: '경력단절 복귀 · 38세 · 8년 + 공백 3년',
+      flaw: '자기가 못하는 걸 자기가 제일 먼저 말한다. 그래서 기회를 놓친다',
+      sig: '남의 집 현관에서 신발을 신으며 폰을 확인한다. 아이 알림',
+      line: '“3년 동안 뭐 하셨어요? — 애 키웠습니다.” / “감각은 다시 올리면 됩니다. 그 3년 동안 하루도 안 쉬었고요.” / “그 3년도 경력이라고 쳐주는 데를 찾아왔습니다.”',
+      want: '복귀. 우리 사업의 가장 강한 구원 서사',
+      no: '엄마 간호사를 희생자로 그리지 않는다. 결정하는 사람으로 세운다'
+    },
+    {
+      name: '강도현', axis: '①', role: '남자 간호사 · 34세 · 8년(ICU·ER)',
+      flaw: '도움을 청하지 못한다. 아픈 걸 아픈 얼굴로 못 한다',
+      sig: '장갑을 끼기 전에 손을 한 번 펴 본다. 큰 손',
+      line: '“제 손이 큰 게 문제가 아니라, 제 판단을 안 믿는 게 문제죠.” / “남자라서 힘 쓰는 일만 시키더니, 이제는 실력으로 부르네요.”',
+      want: '실력의 증명. ICU·ER 경력이 값이 되는 시장',
+      no: '성별 갈등을 소재로 소모하지 않는다. 이기는 방식은 말이 아니라 판단'
+    },
+    {
+      name: '차혜주', axis: '①', role: '해외 수행·언어 · 42세 · 16년',
+      flaw: '기준이 높아서 사람을 급하게 만든다. 그리고 한국에서의 자기 자리를 아직 안 정했다',
+      sig: '말할 때 상대의 눈을 먼저 본다. 통역이 아니라 의전',
+      line: '“말이 안 통하면, 실력도 안 통해요.” / “왕실 의전은 사람을 대하는 순서를 가르쳐 줍니다.”',
+      want: '글로벌. 한국 간호사의 기준이 국경 밖에서 통한다',
+      no: '실존 왕실·국가는 쓰지 않는다. 가상 왕국 <b>자파드</b>로 고정'
+    },
+    {
+      name: '한정우', axis: '②', role: '주치의 · 48세 · 순환기내과 교수',
+      flaw: '자기 환자를 놓치는 걸 안다. 그런데 바빠서 다 퇴원시킨다',
+      sig: '말 끝에 항상 “어떻게 지내고 있어요?”를 붙인다',
+      line: '“제 외래는 3분입니다. 3분 안에 그 사람의 24시간을 볼 수 없어요.” / “소개비는 안 받습니다. 제 환자가 퇴원 후에 혼자 있지 않으면 됩니다.”',
+      want: 'B2B 입구. 의사가 환자를 놓치지 않으려는 마음',
+      no: '무능하거나 돈 밝히는 사람으로 그리지 않는다. <b>구조 때문에 못 본다.</b> 간호사를 고용하는 사람이 아니라 환자를 맡기는 동업자'
+    },
+    {
+      name: '김영수', axis: '③', role: '보호자 · 52세 · 회사원',
+      flaw: '효도한다고 믿는데, 정작 어머니 얘기를 듣지 않는다. 돈으로 해결하려 한다',
+      sig: '휴대폰 메모에 어머니 약 이름을 적어 둔다. 세 가지를 헷갈린다',
+      line: '“병원에서는 괜찮다는데, 집에 오면 달라요.” / “엄마가 자꾸 같은 말을 하세요. 오늘은 세 번째예요.” / “돈은 제가 낼 테니까, 누가 좀 봐주세요.”',
+      want: '우리 부모님. 시청자 대다수이자 돈을 내는 사람',
+      no: '악역으로 쓰지 않는다. 이 사람은 틀린 게 아니라 <b>모르는</b> 것이다'
+    },
+    {
+      name: '이순자', axis: '③', role: '환자 조연 · 81세',
+      flaw: '같은 말을 세 번 한다. 약이 바뀐 걸 본인만 모른다',
+      sig: '약봉투를 뒤집어 본다',
+      line: '“내가 뭘 먹는지도 모르겠어.”',
+      want: '김영수 편의 거울. 결정권이 누구에게 있는지 보여주는 사람',
+      no: '대사는 적게. 대신 결정하는 장면 하나를 반드시 준다'
+    },
+    {
+      name: '고만석', axis: '—', role: '멘토 · 60대 · 은퇴 베테랑',
+      flaw: '말이 없다',
+      sig: '답 대신 오래 본다',
+      line: '(대사 없음)',
+      want: '시청자가 공감할 대상이 아니라 작가의 장치. 앵커의 성장을 침묵으로 보여준다',
+      no: '여섯 명 안에 넣지 않는다. 회차 전면은 시즌 중반 한 번이면 충분'
+    }
+  ];
+  document.getElementById('castList').innerHTML = cast.map(function (c, i) {
+    var tag = c.axis === '②' ? 'tg-t' : (c.axis === '③' ? 'tg-m' : 'tg-a');
+    return '<details class="acc"' + (i === 0 ? ' open' : '') + '>' +
+      '<summary><span class="tag ' + tag + '">' + (c.axis === '—' ? '멘토' : '축 ' + c.axis) + '</span>' + c.name +
+      '<span style="font-weight:500;font-size:11px;color:var(--muted);margin-left:4px">' + c.role + '</span></summary>' +
+      '<div class="acc-body"><dl class="dl">' +
+        '<dt>결함</dt><dd>' + c.flaw + '</dd>' +
+        '<dt>시그니처</dt><dd>' + c.sig + '</dd>' +
+        '<dt>대사·훅</dt><dd class="quote">' + c.line + '</dd>' +
+        '<dt>파는 것</dt><dd>' + c.want + '</dd>' +
+        '<dt>금지선</dt><dd>' + c.no + '</dd>' +
+      '</dl></div></details>';
+  }).join('');
+
+  /* ---------- episodes ---------- */
+  var eps = [
+    {
+      title: 'EP-01 「열하루」', meta: '축 ① · 이세윤 · PHD BLACK 문 앞',
+      rows: [
+        ['0–3', '폰 화면 근무표 <code>D D N N O</code>, 나이트에 빨간 동그라미', '(V.O.) “이번 달 나이트, 열하나.”', '<code>#3교대 9년차</code>'],
+        ['3–35', '새벽 병동. 32병상 산소포화도 88 → 보호자가 문을 막는다 → 스테이션 인계에서 선배가 차트를 덮는다', '보호자 “간호사님이 뭐 하시는 분인데 마음대로 하세요?” / 선배 “그래서 네가 판단해? 병동 평판 누가 책임져?” / 세윤 “…제가요.”', '<code>#아닌 걸 못 넘기는 사람</code>'],
+        ['35–60', '화장실 거울, 떨리는 손 → 프린터에서 사직서 → 이름 칸에서 멈춤 → 폰 알림 <code>카드값 1,240,000</code> → 로비에서 낯선 남자', '문재관 “3월 14일, 32병상. 오더 없이 전화하신 거, 맞죠?” 검은 명함', ''],
+        ['60–75', '사직서를 반으로 접어 주머니에 넣고 명함을 편다. 새벽 하늘', '문재관 “판단을 무시당하지 않는 자리 얘기하러 왔습니다. 여기선 선생님이 고객을 고릅니다.” / (V.O.) “그날 밤, 나는 처음으로 사직서를 접었다. 대신 명함을 폈다.”', '<code>당신의 판단은, 값이 있습니다.</code> → EP-02 + <code>k-rn.kr?src=secret_nurses_ep01</code>']
+      ],
+      hope: '“사직서를 접었다”는 동작 하나. 구호 없음',
+      prod: '로케이션 3곳(병동 복도·병실·로비), 배우 5명. 보호자·선배를 목소리로 처리하면 배우 3명으로 줄고 병동의 압박은 오히려 세진다'
+    },
+    {
+      title: 'EP-02 「계약서」', meta: '축 ① · 윤재섭 · BLACK의 값',
+      rows: [
+        ['0–3', '계약서 클로즈업. 볼펜이 수당 칸에 줄을 긋는다', '윤재섭 “야간수당 1.5배. 이거 안 적혀 있으면 나 안 해.”', '<code>#노동의 값</code>'],
+        ['3–35', '인사 담당 뒤로 신입 셋 → 라운지에서 세윤과 마주 앉는다', '담당 “연봉에 다 포함해서요” / 윤재섭 “포함이 아니라, 안 주는 거죠” / “급한 사람이 제일 많이 떼여. 3년치 계산해 봐”', ''],
+        ['35–60', 'VIP 병실 앞. 매니저가 태블릿으로 주말 근무를 요구 → 윤재섭이 조항을 짚는다', '“주말 근무는 계약에 없습니다.” / “3조 2항. 추가 근무는 사전 합의. 그리고 회사가 거절할 권한을 저한테 줬습니다.” / “제가 합니다. 값이 맞으면.”', ''],
+        ['60–75', '매니저가 사인. 사본을 세윤에게 밀어 주고, 세윤이 수당 칸에 형광펜을 긋는다', '세윤 “그렇게까지 해서 미움 안 사요?” / 윤재섭 “내가 값을 지키면, 뒤에 오는 애들이 덜 깎여.” / (V.O.) “자존심은 말이 아니라, 계약서에 적혀 있었다.”', '<code>당신의 판단은, 값이 있습니다.</code> → EP-03 + CTA']
+      ],
+      hope: '“내가 값을 지키면 뒤에 오는 애들이 덜 깎인다” — 다음 세대의 값이 바뀐다는 사실',
+      prod: '로케이션 2곳(계약실·라운지), 배우 4명. 계약서·태블릿·형광펜 세 소품으로 끝난다. 가장 싸게, 가장 세게'
+    },
+    {
+      title: 'EP-03 「복귀」', meta: '축 ①②③ · 한지원·한정우·김영수 · PHD CARE 첫 방문',
+      rows: [
+        ['0–3', '면접실. 지원서 위 공백란을 면접관이 펜으로 톡톡', '면접관 “3년 동안 뭐 하셨어요?” / 한지원 “…애 키웠습니다.”', '<code>#경력단절 3년</code>'],
+        ['3–35', '면접실 → 병실 퇴원 설명 → 아파트 현관 첫 방문. 손을 무릎에 모으고 웃는다', '한지원 “감각은 다시 올리면 됩니다. 그 3년 동안 하루도 안 쉬었고요.” / 면접관 “그건 경력이 아니죠.” / 한지원 “네. 그래서 경력으로 쳐주는 데를 찾아왔습니다.” / 한정우 “퇴원하면 그다음은 제가 못 봅니다.” / 김영수 “그럼 누가 봅니까?”', '<code>PHD CARE · 퇴원 후 첫 방문</code>'],
+        ['35–60', '탁자 위 약봉투 셋 → 아들이 문가에서 “말하지 마세요” → 무릎 굽혀 눈높이', '세윤 “이거… 같은 약인데요.” / 한지원 “다른 병원, 다른 처방, 같은 성분. 이게 제일 무서워요.” / “병원 가기 싫으세요, 아프기 싫으세요?” / 이순자 “…안 아프고 싶어.” / “그럼 오늘은 약만 정리하고, 내일 아침에 제가 다시 와서 혈압 재요. 결정은 어머니가 하시는 거예요.”', '<code>#그 3년도 경력이다</code>'],
+        ['60–75', '현관. 신발을 신으며 폰 확인. 아이 알림에 답장', '세윤 “3년 공백은 어디서 배우셨어요?” / 한지원 “애 키우면서요. 사람이 뭘 못 견디는지… 병동에서보다 더 많이 배웠습니다.” / (V.O.) “3년 만에 다시 이름을 걸었다. 이번엔 집에 갈 시간까지 내가 정한다.” / 답장 “7시. 오늘은 내가 데리러 갈게.”', '<code>당신의 판단은, 값이 있습니다.</code> → EP-04 + CTA']
+      ],
+      hope: '“7시에 데리러 갈게” — 일과 가정을 자기가 정한다는 사실',
+      prod: '로케이션 3곳(면접실·병실·아파트 거실), 배우 5명. EP-06과 같은 세트·같은 배우로 같은 날 촬영해 단가를 가장 많이 줄인다'
+    }
+  ];
+  document.getElementById('epList').innerHTML = eps.map(function (e, i) {
+    var rows = e.rows.map(function (r) {
+      return '<tr><td data-l="초"><b class="mono" style="color:var(--accent)">' + r[0] + '</b></td>' +
+        '<td data-l="화면">' + r[1] + '</td>' +
+        '<td data-l="대사">' + r[2] + '</td>' +
+        '<td data-l="자막">' + r[3] + '</td></tr>';
+    }).join('');
+    return '<details class="acc"' + (i === 2 ? ' open' : '') + '>' +
+      '<summary>' + e.title + '<span style="font-weight:500;font-size:10.5px;color:var(--muted);margin-left:4px">' + e.meta.split(' · ')[0] + '</span></summary>' +
+      '<div class="acc-body">' +
+        '<div class="who">' + e.meta + '</div>' +
+        '<div class="tw"><table class="t stack"><thead><tr><th>초</th><th>화면</th><th>대사·소리</th><th>자막</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+        '<p class="plain" style="margin-top:10px"><b>희망 메시지</b> — ' + e.hope + '</p>' +
+        '<p class="plain" style="margin-top:4px;color:var(--muted)"><b>제작 메모</b> — ' + e.prod + '</p>' +
+      '</div></details>';
+  }).join('');
+
+  /* ---------- checklist ---------- */
+  var checks = [
+    ['r01', '모든 회차에 타겟팅 표기(축 · 계정 · 3초 훅 · 희망 메시지)부터', 'Phase 1 · 12/07'],
+    ['r02', '인물 9인 확정표 반영, 가칭 이름 정리', 'Phase 1 · 12/07'],
+    ['r03', '<code>PHD BLACK</code>/<code>PHD CARE</code> 두 층, 주인공 목표를 “BLACK의 기준을 CARE로”로 변경', 'Phase 1 · 12/07'],
+    ['r04', '직함 분리 — 화면은 프라이빗 헬스 디렉터, 대사·자격은 간호사', 'Phase 1 · 12/07'],
+    ['r05', 'G-1 “실존 인물 베이스” 철회, 비식별 각색으로', 'Phase 1 · 12/07'],
+    ['r06', '안전선 5건(a~e) 수정 반영 확인', 'Phase 1 · 12/07'],
+    ['r07', 'EP-01~03 대본을 75초 4단계로 재작성', 'Phase 2 · 12/10'],
+    ['r08', '희망 메시지·리프레인·메시지 3축 반영', 'Phase 2 · 12/10'],
+    ['r09', '같은 사건을 계정별 1인칭 시점으로 분화', 'Phase 2 · 12/10'],
+    ['r10', '크로스오버·쿠키(소품·시간차·태그) 설계', 'Phase 2 · 12/10'],
+    ['r11', 'EP-04~06 1차 초안', 'Phase 2 · 12/10'],
+    ['r12', '보류 캐릭터(조폭·사모님 꿈) 정리, 고만석은 멘토로', 'Phase 2 · 12/10'],
+    ['r13', '60부 4블록 + 블록1 15편 소재', 'Phase 2 · 12/10'],
+    ['r14', '레퍼런스 보강 — 한국 드라마 3편 + 숏폼 5편', 'Phase 2 · 12/10'],
+    ['r15', '표기 오류 9건 수정', 'Phase 2 · 12/10'],
+    ['r16', '회차당 제작 조건 회신 — 배우 인원·로케이션·촬영 일수', 'D+3 · 12/08'],
+    ['r17', '캐릭터 이름·성별 확정', 'Phase 1 · 12/07']
+  ];
+  var chkWrap = document.getElementById('chkList');
+  var keyOf = function (id) { return 'sn_mb_' + id; };
+  function renderChecks() {
+    chkWrap.innerHTML = '';
+    var done = 0;
+    checks.forEach(function (c) {
+      var on = localStorage.getItem(keyOf(c[0])) === '1';
+      if (on) done++;
+      var el = document.createElement('div');
+      el.className = 'chk' + (on ? ' on' : '');
+      el.setAttribute('role', 'checkbox');
+      el.setAttribute('aria-checked', on ? 'true' : 'false');
+      el.innerHTML = '<div class="box">' + (on ? '✓' : '') + '</div>' +
+        '<div class="ct">' + c[1] + '<span class="due">' + c[2] + '</span></div>';
+      el.addEventListener('click', function () {
+        var next = !el.classList.contains('on');
+        el.classList.toggle('on', next);
+        el.setAttribute('aria-checked', next ? 'true' : 'false');
+        el.querySelector('.box').textContent = next ? '✓' : '';
+        localStorage.setItem(keyOf(c[0]), next ? '1' : '0');
+        var n = document.querySelectorAll('.chk.on').length;
+        document.getElementById('chkCount').textContent = n + ' / ' + checks.length;
+      });
+      chkWrap.appendChild(el);
+    });
+    document.getElementById('chkCount').textContent = done + ' / ' + checks.length;
+  }
+  renderChecks();
+  document.getElementById('chkReset').addEventListener('click', function () {
+    checks.forEach(function (c) { localStorage.setItem(keyOf(c[0]), '0'); });
+    renderChecks();
+  });
+
+  /* ---------- scorer ---------- */
+  var items = [
+    { k: 'hook', label: '0~3초 훅', max: 30, hint: '대사 한 줄 읽고 간호사가 멈추는가 · 설명이 없는가' },
+    { k: 'target', label: '타깃 적중', max: 15, hint: '①②③ 중 하나를 정조준했는가' },
+    { k: 'detail', label: '공감 디테일', max: 20, hint: '병동의 구체성 — 소리·소품·말투' },
+    { k: 'truth', label: '고증·안전선', max: 15, hint: '직함·의료행위 선·실존 인물·자극 표현' },
+    { k: 'hope', label: '희망의 메시지', max: 12, hint: '60~75초에 동작으로 보이는 변화' },
+    { k: 'cta', label: '다음 화 훅·CTA', max: 8, hint: '마지막 1초 + 링크 파라미터' }
+  ];
+  var saved = {};
+  try { saved = JSON.parse(sessionStorage.getItem('sn_mb_score') || '{}'); } catch (e) { saved = {}; }
+  var scoreCard = document.getElementById('scoreCard');
+  scoreCard.innerHTML = items.map(function (it) {
+    var v = typeof saved[it.k] === 'number' ? saved[it.k] : 0;
+    return '<div class="score-row">' +
+      '<div class="sl">' + it.label + '<small>' + it.hint + '</small></div>' +
+      '<div class="sv" id="sv-' + it.k + '">' + v + '<span style="color:var(--muted);font-size:10px">/' + it.max + '</span></div>' +
+      '<input type="range" min="0" max="' + it.max + '" step="1" value="' + v + '" data-k="' + it.k + '" aria-label="' + it.label + '">' +
+      '</div>';
+  }).join('') +
+  '<div class="score-total"><span class="v" id="scoreTotal">0</span><span style="font-size:12px;color:var(--muted)">/ 100</span>' +
+  '<span class="verdict" id="verdict">—</span></div>' +
+  '<p class="plain" style="margin:10px 0 0;font-size:11.5px;color:var(--muted)">촬영 전 <b>95점</b>, 게시 전 <b>99점</b>. 점수와 별개로 타깃 표기·케어 1장면·리프레인·고정 댓글 넷 중 하나가 빠지면 반려입니다.</p>';
+
+  function updateScore() {
+    var total = 0;
+    var state = {};
+    items.forEach(function (it) {
+      var el = scoreCard.querySelector('input[data-k="' + it.k + '"]');
+      var v = Number(el.value);
+      state[it.k] = v;
+      total += v;
+      var out = document.getElementById('sv-' + it.k);
+      out.innerHTML = v + '<span style="color:var(--muted);font-size:10px">/' + it.max + '</span>';
+    });
+    document.getElementById('scoreTotal').textContent = total;
+    var vd = document.getElementById('verdict');
+    if (total >= 99) { vd.textContent = '게시 가능'; vd.style.background = 'var(--teal-soft)'; vd.style.color = 'var(--teal)'; }
+    else if (total >= 95) { vd.textContent = '촬영 가능 · 게시 전 재검'; vd.style.background = 'var(--amber-soft)'; vd.style.color = 'var(--amber)'; }
+    else { vd.textContent = '재작성'; vd.style.background = 'var(--accent-soft)'; vd.style.color = 'var(--accent)'; }
+    try { sessionStorage.setItem('sn_mb_score', JSON.stringify(state)); } catch (e) {}
+  }
+  scoreCard.querySelectorAll('input[type="range"]').forEach(function (el) {
+    el.addEventListener('input', updateScore);
+  });
+  updateScore();
+})();
+</script>
+</body>
+</html>
